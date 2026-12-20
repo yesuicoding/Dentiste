@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DENTISTE' Mongolia</title>
 <meta name="description" content="DENTISTE' Mongolia — Тайландын алдарт шүдний оо, сойз.">
+<link rel="icon" href="images/logo-teal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Manrope:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -20,10 +21,10 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <header style="background: #FFFFFF; border-bottom: 1px solid #DDE9E1">
 <nav style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #10291D">
-<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0D6B3E"></rect><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#FFFFFF"></path></svg>
-<span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px">Dentiste'</span>
+<img src="images/logo-teal.png" alt="DENTISTE' Plus White" style="display: block; height: 40px; width: auto">
 </a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="#about" style="color: #10291D; text-decoration: none"><span data-t="navAbout"></span></a>
 <a href="#products" style="color: #10291D; text-decoration: none"><span data-t="navProducts"></span></a>
 <a href="#why" style="color: #10291D; text-decoration: none"><span data-t="navWhy"></span></a>
 <a href="#tips" style="color: #10291D; text-decoration: none"><span data-t="navTips"></span></a>
@@ -63,6 +64,20 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </div>
 </section>
 
+<section id="about" style="background: #FFFFFF; border-bottom: 1px solid #DDE9E1">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 480px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #00665B">DENTISTE’ MONGOLIA</p>
+<h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="aboutTitle"></span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3C5246"><span data-t="about1"></span></p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3C5246"><span data-t="about2"></span></p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px">
+<div data-loop="stats" style="display: contents"></div>
+</div>
+</div>
+</div>
+</section>
+
 <section id="why" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
 <h2 style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="whyTitle"></span></h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
@@ -92,9 +107,9 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="contactTitle"></span></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3C5246"><span data-t="contactSub"></span></p>
-<p style="margin: 8px 0 0; font-size: 16px"><strong><span data-t="phoneLabel"></span>:</strong> [УТАС]</p>
-<p style="margin: 0; font-size: 16px"><strong><span data-t="addrLabel"></span>:</strong> [ХАЯГ], <span data-t="city"></span></p>
-<p style="margin: 0; font-size: 16px"><strong><span data-t="hoursLabel"></span>:</strong> [ЦАГИЙН ХУВААРЬ]</p>
+<p style="margin: 8px 0 0; font-size: 16px"><strong><span data-t="phoneLabel"></span>:</strong> <a href="tel:80180282" style="color: #0A5A34">8018 0282</a></p>
+<p style="margin: 0; font-size: 16px"><strong><span data-t="addrLabel"></span>:</strong> <span data-t="addr"></span></p>
+<p style="margin: 0; font-size: 16px"><strong><span data-t="hoursLabel"></span>:</strong> <span data-t="hours"></span></p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
 <div id="sent" hidden>
@@ -114,12 +129,18 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 
 <footer style="background: #10291D; color: #D5E5DA">
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
-<span>© 2026 Dentiste'. <span data-t="rights"></span></span>
+<span style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><img src="images/logo-white.png" alt="DENTISTE' Plus White" style="height: 32px; width: auto">© 2026 DENTISTE’ Mongolia. <span data-t="rights"></span></span>
 <span><span data-t="city"></span></span>
 </div>
 </footer>
 
 </div>
+<template id="tpl-stats" data-alias="st">
+<div style="background: #E6F2EA; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 28px; color: #00665B">{{st.big}}</span>
+<span style="font-size: 14px; line-height: 1.4; color: #10291D">{{st.label}}</span>
+</div>
+</template>
 <template id="tpl-benefits" data-alias="b">
 <div style="background: #FFFFFF; border: 1px solid #DDE9E1; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
 <div style="width: 48px; height: 48px; border-radius: 14px; background: #E6F2EA; display: flex; align-items: center; justify-content: center">
@@ -161,6 +182,10 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 const T = {
       mn: {
         w1: 'Дэлхийд танигдсан Тайландын алдарт DENTISTE’ брэндийн ертөнцөд тавтай морил!', w2: 'Байгалийн гаралтай орц найрлагыг эрхэмлэж, инээмсэглэл бүрд өөртөө итгэх итгэл бэлэглэх бидний аяллын нэг хэсэг болж буй танд баярлалаа.', w3: 'Байгалийн хүчээр гэрэлтсэн эрүүл инээмсэглэл, өөртөө итгэх итгэлийг хамтдаа түгээцгээе.',
+        navAbout: 'Бидний тухай', aboutTitle: 'Бидний тухай',
+        about1: 'DENTISTE’ бол Тайландын амны хөндийн арчилгааны дээд зэрэглэлийн брэнд. 20 гаруй жилийн өмнө Plus White нэрээр эхэлсэн бөгөөд Siam Health Group үйлдвэрлэдэг. Байгалийн гаралтай ургамлын хандыг эрхэмлэдэг гэдгээрээ онцлог.',
+        about2: 'DENTISTE’ MONGOLIA баг энэ брэндийг Монголд авчирч, бүх насныханд зориулсан шүдний оо, сойзыг монгол хэрэглэгчдэд хүргэж байна.',
+        stats: [ { big: '№1', label: 'Тайландын премиум шүдний оо' }, { big: '27', label: 'оронд худалдаалагддаг' }, { big: '20+', label: 'жилийн түүхтэй' } ],
         navProducts: 'Бүтээгдэхүүн', navWhy: 'Давуу тал', navTips: 'Зөвлөгөө', navContact: 'Холбоо барих', order: 'Захиалах',
         eyebrow: "Dentiste' Plus White",
         h1: 'Эрүүл шүд, итгэлтэй инээмсэглэл',
@@ -187,6 +212,7 @@ const T = {
           { big: '3 сар', title: 'Сойзоо сольж байгаарай', text: 'Сойзоо 3 сар тутам шинэчилнэ.' }
         ],
         contactTitle: 'Захиалга, асуулт', contactSub: 'Мэдээллээ үлдээвэл бид тантай холбогдоно.',
+        addr: 'УБ хот, СБД, 11-р хороо, Про ван оффис, 1503 тоот', hours: 'Даваа–Баасан 10:00–18:00',
         phoneLabel: 'Утас', addrLabel: 'Хаяг', hoursLabel: 'Ажлын цаг', city: 'Улаанбаатар',
         fName: 'Нэр', fPhone: 'Утасны дугаар', fMsg: 'Мессеж', fSend: 'Илгээх',
         thanks: 'Баярлалаа! Бид удахгүй тантай холбогдоно.',
@@ -194,6 +220,10 @@ const T = {
       },
       en: {
         w1: 'Welcome to the world of DENTISTE’, the famous Thai brand known around the world!', w2: 'We value natural ingredients and want to give every smile confidence. Thank you for being part of our journey.', w3: 'Let’s share healthy smiles that shine with the power of nature, and the confidence that comes with them.',
+        navAbout: 'About us', aboutTitle: 'About us',
+        about1: 'DENTISTE’ is a premium oral care brand from Thailand. It started more than 20 years ago as Plus White and is made by Siam Health Group. It is known for its focus on natural herbal extracts.',
+        about2: 'The DENTISTE’ MONGOLIA team brings the brand to Mongolia, offering toothpaste and toothbrushes for every age.',
+        stats: [ { big: 'No.1', label: 'premium toothpaste in Thailand' }, { big: '27', label: 'countries where it is sold' }, { big: '20+', label: 'years of history' } ],
         navProducts: 'Products', navWhy: 'Why us', navTips: 'Tips', navContact: 'Contact', order: 'Order',
         eyebrow: "Dentiste' Plus White",
         h1: 'Healthy teeth, a confident smile',
@@ -220,6 +250,7 @@ const T = {
           { big: '3 mo', title: 'Replace your brush', text: 'Switch to a new brush every 3 months.' }
         ],
         contactTitle: 'Orders & questions', contactSub: 'Leave your details and we will get back to you.',
+        addr: 'Pro One office, room 1503, 11th khoroo, Sukhbaatar district, Ulaanbaatar', hours: 'Monday–Friday 10:00–18:00',
         phoneLabel: 'Phone', addrLabel: 'Address', hoursLabel: 'Hours', city: 'Ulaanbaatar',
         fName: 'Name', fPhone: 'Phone number', fMsg: 'Message', fSend: 'Send',
         thanks: 'Thank you! We will contact you soon.',
@@ -236,7 +267,7 @@ function fill(tpl,alias,item,t){
 function render(lang){
   const t=T[lang]; document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]??''});
-  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i]})),tips:t.tips};
+  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i]})),tips:t.tips,stats:t.stats};
   document.querySelectorAll('[data-loop]').forEach(box=>{
     const tp=document.getElementById('tpl-'+box.dataset.loop);
     box.innerHTML=data[box.dataset.loop].map(it=>fill(tp.innerHTML,tp.dataset.alias,it,t)).join('');
