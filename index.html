@@ -13,6 +13,32 @@ body{margin:0;background:#F7FAF8}
 a{color:#0A5A34}a:hover{color:#073F24}
 .btn:hover{filter:brightness(0.92)}
 input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #0D6B3E;outline-offset:2px}
+.card{position:relative;transition:box-shadow .15s}
+.card:hover{box-shadow:0 8px 28px rgba(16,41,29,.12)}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.qty{display:inline-flex;align-items:center;border:1px solid #BCD5C4;border-radius:999px;background:#fff}
+.qty button{width:44px;height:44px;border:0;background:none;border-radius:999px;font:600 20px Inter,sans-serif;color:#0D6B3E;cursor:pointer}
+.qty button:disabled{color:#A9BDB0;cursor:default}
+.qty output{min-width:28px;text-align:center;font-weight:600;font-size:16px}
+.main-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:12px 24px;border:0;border-radius:999px;background:#0D6B3E;color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.main-btn:hover{color:#fff;filter:brightness(.92)}
+.alt-btn{background:#fff;color:#10291D;border:1px solid #BCD5C4}
+.alt-btn:hover{color:#10291D}
+#product{border:0;padding:0;border-radius:20px;width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:#10291D;background:#fff;font-family:Inter,system-ui,sans-serif}
+#product::backdrop{background:rgba(16,41,29,.55)}
+#product .cols{display:grid;grid-template-columns:1fr 1fr}
+#product .cols>img{display:block;width:100%;height:100%;object-fit:cover}
+#product .info{padding:32px;display:flex;flex-direction:column;gap:14px}
+#product .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:999px;background:#fff;color:#10291D;cursor:pointer;box-shadow:0 1px 6px rgba(16,41,29,.2);display:flex;align-items:center;justify-content:center}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #DDE9E1}
+.line img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.line .sum{font-weight:600;white-space:nowrap}
+.line .ctl{grid-column:2/4;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.link-btn{border:0;background:none;padding:10px 0;font:500 14px Inter,sans-serif;color:#3C5246;text-decoration:underline;cursor:pointer}
+.err{color:#A32020;font-size:14px;font-weight:500;margin:0}
+[hidden]{display:none!important}
+@media (max-width:640px){#product .cols{grid-template-columns:1fr}#product .cols>img{height:200px;object-fit:contain}#product .info{padding:20px}}
 </style>
 </head>
 <body>
@@ -35,7 +61,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <button type="button" id="btn-mn" aria-pressed="true" style="border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; ">МН</button>
 <button type="button" id="btn-en" aria-pressed="false" style="border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; ">EN</button>
 </div>
-<a class="btn" href="#contact" style="background: #0D6B3E; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px"><span data-t="order"></span></a>
+<a class="btn" href="#contact" style="background: #0D6B3E; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px"><span data-t="cart"></span><span id="cart-count"></span></a>
 </div>
 </nav>
 </header>
@@ -89,7 +115,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
 <h2 style="margin: 0 0 8px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="prodTitle"></span></h2>
 <p style="margin: 0 0 32px; font-size: 17px; color: #3C5246"><span data-t="prodSub"></span></p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 24px">
 <div data-loop="products" style="display: contents"></div>
 </div>
 </div>
@@ -113,16 +139,28 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
 <div id="sent" hidden>
-<div role="status" style="padding: 24px; border-radius: 14px; background: #E6F2EA; font-size: 17px; font-weight: 600; color: #0A5A34"><span data-t="thanks"></span></div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 id="sent-title" tabindex="-1" style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; outline: 0"><span data-t="readyTitle"></span></h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3C5246"><span data-t="readyText"></span></p>
+<pre id="order-text" style="margin: 0; padding: 16px; border-radius: 12px; background: #E6F2EA; font: 15px/1.55 Inter, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere"></pre>
+<a class="main-btn" id="sms-link" href="sms:80180282"><span data-t="bySms"></span></a>
+<button class="main-btn alt-btn" type="button" id="copy-btn"><span data-t="copy"></span></button>
+<a class="main-btn alt-btn" href="tel:80180282"><span data-t="byCall"></span></a>
+<button class="link-btn" type="button" id="edit-btn"><span data-t="edit"></span></button>
 </div>
-<div id="form">
+</div>
+<form id="form" novalidate>
 <div style="display: flex; flex-direction: column; gap: 16px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fName"></span><input type="text" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fPhone"></span><input type="tel" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fMsg"></span><textarea rows="4" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif; resize: vertical"></textarea></label>
-<button class="btn" type="button" id="send-btn" style="background: #0D6B3E; color: #FFFFFF; border: 0; padding: 16px; border-radius: 999px; font: 600 16px Inter, sans-serif; cursor: pointer; min-height: 48px"><span data-t="fSend"></span></button>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px"><span data-t="cartTitle"></span></h3>
+<div id="cart"></div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fName"></span><input id="f-name" type="text" autocomplete="name" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fPhone"></span><input id="f-phone" type="tel" autocomplete="tel" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fAddr"></span><input id="f-addr" type="text" autocomplete="street-address" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fMsg"></span><textarea id="f-msg" rows="3" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif; resize: vertical"></textarea></label>
+<p class="err" id="form-err" role="alert" hidden></p>
+<button class="main-btn" type="submit" id="send-btn"><span data-t="fSend"></span></button>
 </div>
-</div>
+</form>
 </div>
 </div>
 </section>
@@ -135,6 +173,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </footer>
 
 </div>
+<dialog id="product" aria-labelledby="product-name"></dialog>
 <template id="tpl-stats" data-alias="st">
 <div style="background: #E6F2EA; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px">
 <span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 28px; color: #00665B">{{st.big}}</span>
@@ -151,11 +190,11 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </div>
 </template>
 <template id="tpl-products" data-alias="p">
-<article style="border: 1px solid #DDE9E1; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+<article class="card" style="border: 1px solid #DDE9E1; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
 <img src="{{p.img}}" alt="{{p.name}}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-bottom: 1px solid #DDE9E1">
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #0A5A34; background: #E6F2EA; padding: 4px 10px; border-radius: 999px">{{p.tag}}</span>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">{{p.name}}</h3>
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25"><a href="#product-{{p.no}}">{{p.name}}</a></h3>
 <p style="margin: 0; font-size: 13px; font-weight: 600; color: #0A5A34">{{p.official}}</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3C5246">{{p.desc}}</p>
 <ul style="margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1">
@@ -165,7 +204,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </ul>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 14px; border-top: 1px solid #DDE9E1">
 <span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px; color: #0D6B3E">{{p.price}}</span>
-<a class="btn" href="#contact" style="background: #0D6B3E; color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; min-height: 24px">{{t.order}}</a>
+<span class="btn" aria-hidden="true" style="background: #0D6B3E; color: #FFFFFF; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 14px">{{t.order}}</span>
 </div>
 </div>
 </article>
@@ -195,7 +234,7 @@ const T = {
         benefits: [
           { title: 'Бүх насныханд', text: 'Хүүхэд, том хүн бүрт тохирсон шүдний оо, сойз.' },
           { title: 'Ургамлын ханд', text: 'Ургамлын ханд, витамин C, ксилит агуулсан найрлагууд.' },
-          { title: 'Хялбар захиалга', text: 'Утсаар эсвэл энэ хуудсаар дамжуулан захиалгаа өгөөрэй.' }
+          { title: 'Хялбар захиалга', text: 'Бүтээгдэхүүнээ сонгоод, захиалгаа мессеж эсвэл утсаар өгөөрэй.' }
         ],
         prodTitle: 'Бүтээгдэхүүн', prodSub: '4 төрлийн шүдний оо, 1 сойз. Өөрт тохирохоо сонгоорой.', price: '[ҮНЭ] ₮',
         prods: [
@@ -211,11 +250,16 @@ const T = {
           { big: '45°', title: 'Зөв өнцөг', text: 'Сойзоо буйланд 45 градус налуулж, зөөлөн эргэлдүүлнэ.' },
           { big: '3 сар', title: 'Сойзоо сольж байгаарай', text: 'Сойзоо 3 сар тутам шинэчилнэ.' }
         ],
-        contactTitle: 'Захиалга, асуулт', contactSub: 'Мэдээллээ үлдээвэл бид тантай холбогдоно.',
+        contactTitle: 'Захиалга, асуулт', contactSub: 'Бүтээгдэхүүнээ сонгоод захиалгаа мессежээр илгээгээрэй. Асуулт байвал утсаар холбогдоно уу.',
         addr: 'УБ хот, СБД, 11-р хороо, Про ван оффис, 1503 тоот', hours: 'Даваа–Баасан 10:00–18:00',
         phoneLabel: 'Утас', addrLabel: 'Хаяг', hoursLabel: 'Ажлын цаг', city: 'Улаанбаатар',
-        fName: 'Нэр', fPhone: 'Утасны дугаар', fMsg: 'Мессеж', fSend: 'Илгээх',
-        thanks: 'Баярлалаа! Бид удахгүй тантай холбогдоно.',
+        fName: 'Нэр', fPhone: 'Утасны дугаар', fAddr: 'Хүргэлтийн хаяг', fMsg: 'Нэмэлт тайлбар (сойзны өнгө гэх мэт)', fSend: 'Захиалга бэлдэх',
+        cart: 'Сагс', cartTitle: 'Таны сагс', cartEmpty: 'Сагс хоосон байна.', cartBrowse: 'Бүтээгдэхүүн сонгох', total: 'Нийт', totalNote: 'Хүргэлтийн төлбөр ороогүй.',
+        qty: 'Тоо ширхэг', less: 'Хасах', more: 'Нэмэх', remove: 'Устгах', close: 'Хаах', pcs: 'ш',
+        add: 'Сагсанд нэмэх', added: 'Сагсанд нэмэгдлээ', goCart: 'Сагс руу очих', keep: 'Үргэлжлүүлэн үзэх',
+        errCart: 'Эхлээд бүтээгдэхүүнээ сонгоно уу.', errName: 'Нэрээ бичнэ үү.', errPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.',
+        readyTitle: 'Захиалга бэлэн боллоо. Одоо бидэнд илгээнэ үү.', readyText: 'Захиалга хараахан илгээгдээгүй байна. Мессежээр илгээх эсвэл 8018 0282 руу залгаж баталгаажуулна уу.',
+        bySms: 'Мессежээр илгээх', copy: 'Захиалгыг хуулах', copied: 'Хуулагдлаа', byCall: '8018 0282 руу залгах', edit: 'Захиалгаа засах', orderHead: "DENTISTE' захиалга",
         rights: 'Бүх эрх хуулиар хамгаалагдсан.'
       },
       en: {
@@ -233,7 +277,7 @@ const T = {
         benefits: [
           { title: 'For all ages', text: 'Toothpaste and brushes for kids and adults alike.' },
           { title: 'Natural extracts', text: 'Formulas with natural extracts, vitamin C and xylitol.' },
-          { title: 'Easy ordering', text: 'Order by phone or right here on this page.' }
+          { title: 'Easy ordering', text: 'Choose your products, then order by text message or phone.' }
         ],
         prodTitle: 'Products', prodSub: '4 toothpastes and 1 toothbrush. Pick the one that suits you.', price: '[PRICE] ₮',
         prods: [
@@ -249,25 +293,32 @@ const T = {
           { big: '45°', title: 'The right angle', text: 'Tilt the brush 45° toward the gums and use gentle circles.' },
           { big: '3 mo', title: 'Replace your brush', text: 'Switch to a new brush every 3 months.' }
         ],
-        contactTitle: 'Orders & questions', contactSub: 'Leave your details and we will get back to you.',
+        contactTitle: 'Orders & questions', contactSub: 'Choose your products and send us the order by text message. For questions, give us a call.',
         addr: 'Pro One office, room 1503, 11th khoroo, Sukhbaatar district, Ulaanbaatar', hours: 'Monday–Friday 10:00–18:00',
         phoneLabel: 'Phone', addrLabel: 'Address', hoursLabel: 'Hours', city: 'Ulaanbaatar',
-        fName: 'Name', fPhone: 'Phone number', fMsg: 'Message', fSend: 'Send',
-        thanks: 'Thank you! We will contact you soon.',
+        fName: 'Name', fPhone: 'Phone number', fAddr: 'Delivery address', fMsg: 'Notes (brush colour, for example)', fSend: 'Prepare order',
+        cart: 'Cart', cartTitle: 'Your cart', cartEmpty: 'Your cart is empty.', cartBrowse: 'Choose products', total: 'Total', totalNote: 'Delivery not included.',
+        qty: 'Quantity', less: 'Decrease', more: 'Increase', remove: 'Remove', close: 'Close', pcs: 'pcs',
+        add: 'Add to cart', added: 'Added to cart', goCart: 'Go to cart', keep: 'Keep browsing',
+        errCart: 'Choose a product first.', errName: 'Enter your name.', errPhone: 'Enter your 8-digit phone number.',
+        readyTitle: 'Your order is ready. Now send it to us.', readyText: 'It has not been sent yet. Text it to us, or call 8018 0282 to confirm.',
+        bySms: 'Send by text message', copy: 'Copy order', copied: 'Copied', byCall: 'Call 8018 0282', edit: 'Edit order', orderHead: "DENTISTE' order",
         rights: 'All rights reserved.'
       }
     };
 const IMGS=['images/premium.jpg','images/white.jpg','images/night.jpg','images/kids.jpg','images/brush.jpg'];
+let lang='mn', open=-1, qty=1, justAdded=false, cart={};
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fill(tpl,alias,item,t){
   tpl=tpl.replace(/\{\{t\.(\w+)\}\}/g,(m,k)=>esc(t[k]??''));
   let h=tpl.replace(/@@FEATS@@([\s\S]*?)@@ENDFEATS@@/g,(m,inner)=>(item.feats||[]).map(f=>inner.replace('{{f}}',esc(f))).join(''));
   return h.replace(new RegExp('\\{\\{'+alias+'\\.(\\w+)\\}\\}','g'),(m,k)=>esc(item[k]??''));
 }
-function render(lang){
-  const t=T[lang]; document.documentElement.lang=lang;
+function render(next){
+  lang=next; const t=T[lang]; document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]??''});
-  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i]})),tips:t.tips,stats:t.stats};
+  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i],no:i+1})),tips:t.tips,stats:t.stats};
   document.querySelectorAll('[data-loop]').forEach(box=>{
     const tp=document.getElementById('tpl-'+box.dataset.loop);
     box.innerHTML=data[box.dataset.loop].map(it=>fill(tp.innerHTML,tp.dataset.alias,it,t)).join('');
@@ -275,11 +326,125 @@ function render(lang){
   const on=lang==='mn', mn=document.getElementById('btn-mn'), en=document.getElementById('btn-en');
   mn.style.background=on?'#0D6B3E':'transparent'; mn.style.color=on?'#FFFFFF':'#10291D'; mn.setAttribute('aria-pressed',on);
   en.style.background=on?'transparent':'#0D6B3E'; en.style.color=on?'#10291D':'#FFFFFF'; en.setAttribute('aria-pressed',!on);
+  $('form-err').hidden=true; renderCart(); renderProduct(); renderOrder();
 }
 document.getElementById('btn-mn').onclick=()=>render('mn');
 document.getElementById('btn-en').onclick=()=>render('en');
-document.getElementById('send-btn').onclick=()=>{document.getElementById('form').hidden=true;document.getElementById('sent').hidden=false;};
+
+// Cart: {product index: quantity}, kept in the browser between visits
+const MAX=99;
+const price=i=>Number(T.mn.prods[i].price.replace(/\D/g,''));
+const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,',')+'₮';
+const items=()=>Object.keys(cart).map(Number);
+const total=()=>items().reduce((sum,i)=>sum+price(i)*cart[i],0);
+function loadCart(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('dentiste-cart'))||{};
+    IMGS.forEach((_,i)=>{const n=saved[i]; if(Number.isInteger(n)&&n>0) cart[i]=Math.min(n,MAX)});
+  }catch(e){}
+}
+function setQty(i,n){
+  if(n>0) cart[i]=Math.min(n,MAX); else delete cart[i];
+  try{localStorage.setItem('dentiste-cart',JSON.stringify(cart))}catch(e){}
+  renderCart();
+}
+function stepper(n,min){
+  const t=T[lang];
+  return `<span class="qty" role="group" aria-label="${t.qty}"><button type="button" data-step="-1" aria-label="${t.less}"${n<=min?' disabled':''}>−</button><output>${n}</output><button type="button" data-step="1" aria-label="${t.more}"${n>=MAX?' disabled':''}>+</button></span>`;
+}
+function renderCart(){
+  const t=T[lang], list=items();
+  const count=list.reduce((sum,i)=>sum+cart[i],0);
+  $('cart-count').textContent=count?` (${count})`:'';
+  $('cart').innerHTML=list.length
+    ? list.map(i=>`<div class="line" data-i="${i}"><img src="${IMGS[i]}" alt=""><span style="font-weight:600;font-size:15px;line-height:1.35">${esc(t.prods[i].name)}</span><span class="sum">${money(price(i)*cart[i])}</span><div class="ctl">${stepper(cart[i],1)}<button type="button" class="link-btn" data-remove aria-label="${t.remove}: ${esc(t.prods[i].name)}">${t.remove}</button></div></div>`).join('')
+      +`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:16px;font-family:Manrope,sans-serif;font-weight:800;font-size:20px"><span>${t.total}</span><span style="color:#0D6B3E">${money(total())}</span></div><p style="margin:4px 0 0;font-size:14px;color:#3C5246">${t.totalNote}</p>`
+    : `<p style="margin:0 0 12px;font-size:16px;color:#3C5246">${t.cartEmpty}</p><a class="main-btn alt-btn" href="#products">${t.cartBrowse}</a>`;
+}
+$('cart').onclick=e=>{
+  const line=e.target.closest('.line'), btn=e.target.closest('button');
+  if(!line||!btn) return;
+  const i=Number(line.dataset.i), step=btn.dataset.step;
+  setQty(i,step?cart[i]+Number(step):0);
+  // the list was redrawn, so put keyboard focus back
+  const again=step&&document.querySelector(`.line[data-i="${i}"] [data-step="${step}"]:not(:disabled)`);
+  if(again) again.focus();
+};
+
+// Product window, opened by #product-1 to #product-5 so the Back button closes it
+const box=$('product');
+function renderProduct(){
+  if(open<0) return;
+  const t=T[lang], p=t.prods[open];
+  box.innerHTML=`<div class="cols"><img src="${IMGS[open]}" alt="${esc(p.name)}"><div class="info">
+<h2 id="product-name" style="margin:0;padding-right:36px;font-family:Manrope,sans-serif;font-weight:800;font-size:26px;line-height:1.2">${esc(p.name)}</h2>
+<p style="margin:0;font-size:14px;font-weight:600;color:#0A5A34">${esc(p.official)}</p>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3C5246">${esc(p.desc)}</p>
+<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7">${p.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px">${stepper(qty,1)}<span id="product-sum" style="font-family:Manrope,sans-serif;font-weight:800;font-size:26px;color:#0D6B3E">${money(price(open)*qty)}</span></div>
+${justAdded
+  ? `<p role="status" style="margin:0;font-weight:600;color:#0A5A34">${t.added}</p><a class="main-btn" href="#contact">${t.goCart}</a><button type="button" class="main-btn alt-btn" data-close>${t.keep}</button>`
+  : `<button type="button" class="main-btn" data-add>${t.add}</button>`}
+</div></div><button type="button" class="close" data-close aria-label="${t.close}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>`;
+}
+function syncProduct(){
+  const m=location.hash.match(/^#product-(\d+)$/), i=m?Number(m[1])-1:-1;
+  open=i>=0&&i<IMGS.length?i:-1;
+  if(open<0){ if(box.open) box.close(); return; }
+  qty=1; justAdded=false; renderProduct();
+  if(!box.open) box.showModal();
+  box.scrollTop=0;
+}
+box.onclick=e=>{
+  if(e.target===box||e.target.closest('[data-close]')){ box.close(); return; }
+  const step=e.target.closest('[data-step]');
+  if(step){
+    qty=Math.min(MAX,Math.max(1,qty+Number(step.dataset.step))); justAdded=false; renderProduct();
+    const again=box.querySelector(`[data-step="${step.dataset.step}"]:not(:disabled)`); if(again) again.focus();
+  }else if(e.target.closest('[data-add]')){
+    setQty(open,(cart[open]||0)+qty); showForm(); justAdded=true; renderProduct();
+    box.querySelector('a.main-btn').focus();
+  }
+};
+// Closing with X, Esc or a click outside also clears the address
+box.addEventListener('close',()=>{
+  open=-1;
+  if(/^#product-/.test(location.hash)) history.replaceState(null,'',location.pathname+location.search);
+});
+addEventListener('hashchange',syncProduct);
+
+// Order: the page writes the message, the customer sends it
+function showForm(){ $('form').hidden=false; $('sent').hidden=true; }
+function fail(key,el){
+  const err=$('form-err'); err.textContent=T[lang][key]; err.hidden=false; if(el) el.focus();
+}
+function renderOrder(){
+  const t=T[lang], v=id=>$(id).value.trim();
+  const text=[t.orderHead,...items().map(i=>`${t.prods[i].name}: ${cart[i]} ${t.pcs}, ${money(price(i)*cart[i])}`),
+    `${t.total}: ${money(total())}`,`${t.fName}: ${v('f-name')}`,`${t.fPhone}: ${v('f-phone')}`,
+    v('f-addr')&&`${t.addrLabel}: ${v('f-addr')}`,v('f-msg')].filter(Boolean).join('\n');
+  $('order-text').textContent=text;
+  $('sms-link').href='sms:80180282?&body='+encodeURIComponent(text);
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  if(!items().length) return fail('errCart');
+  if(!$('f-name').value.trim()) return fail('errName',$('f-name'));
+  if(!/^(976)?\d{8}$/.test($('f-phone').value.replace(/\D/g,''))) return fail('errPhone',$('f-phone'));
+  $('form-err').hidden=true; renderOrder();
+  $('form').hidden=true; $('sent').hidden=false; $('sent-title').focus();
+};
+$('edit-btn').onclick=showForm;
+$('copy-btn').onclick=async()=>{
+  const label=$('copy-btn').firstElementChild;
+  try{ await navigator.clipboard.writeText($('order-text').textContent); }
+  catch(e){ getSelection().selectAllChildren($('order-text')); if(!document.execCommand('copy')) return; }
+  label.textContent=T[lang].copied; setTimeout(()=>{label.textContent=T[lang].copy},2000);
+};
+
+loadCart();
 render('mn');
+syncProduct();
 </script>
 
 </body>
