@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // An admin is anyone whose user ID has a document in "admins".
+    // Nothing here allows writing to "admins", so it can only be changed in the Firebase console.
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function text(v, max) { return v is string && v.size() <= max; }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'address'])
+        && text(request.resource.data.get('name', ''), 100)
+        && text(request.resource.data.get('phone', ''), 20)
+        && text(request.resource.data.get('address', ''), 300);
+    }
+
+    match /orders/{id} {
+      // Reading a missing field fails the rule, so every field below is also required.
+      function validItem(i) {
+        return i.keys().hasOnly(['no', 'name', 'qty', 'price'])
+          && i.no is int
+          && text(i.name, 100)
+          && i.qty is int && i.qty >= 1 && i.qty <= 99
+          && i.price is int && i.price >= 0;
+      }
+      function validOrder(d) {
+        return d.keys().hasOnly(['uid', 'email', 'name', 'phone', 'address', 'note', 'items', 'total', 'status', 'createdAt'])
+          && d.uid == request.auth.uid
+          && d.email == request.auth.token.email
+          && text(d.name, 100) && d.name.size() > 0
+          && text(d.phone, 20) && d.phone.size() >= 8
+          && text(d.address, 300) && text(d.note, 1000)
+          && d.total is int && d.total > 0
+          && d.status == 'new'
+          && d.createdAt == request.time
+          && d.items is list && d.items.size() >= 1 && d.items.size() <= 10
+          && validItem(d.items[0])
+          && (d.items.size() < 2 || validItem(d.items[1]))
+          && (d.items.size() < 3 || validItem(d.items[2]))
+          && (d.items.size() < 4 || validItem(d.items[3]))
+          && (d.items.size() < 5 || validItem(d.items[4]))
+          && (d.items.size() < 6 || validItem(d.items[5]))
+          && (d.items.size() < 7 || validItem(d.items[6]))
+          && (d.items.size() < 8 || validItem(d.items[7]))
+          && (d.items.size() < 9 || validItem(d.items[8]))
+          && (d.items.size() < 10 || validItem(d.items[9]));
+      }
+      allow create: if signedIn() && validOrder(request.resource.data);
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      // Admins move an order along; what the customer ordered never changes.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['new', 'confirmed', 'delivered', 'cancelled'];
+    }
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Захиалга, DENTISTE' админ</title>
+<link rel="icon" href="images/logo-teal.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#F7FAF8;color:#10291D;font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid #DDE9E1}
+.wrap{max-width:1200px;margin:0 auto;padding:16px 24px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+header img{height:34px;display:block}
+h1{margin:0;font-size:20px;flex:1}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid #BCD5C4;border-radius:10px;background:#fff;padding:0 14px}
+button{font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+.go{background:#0D6B3E;border-color:#0D6B3E;color:#fff}
+:focus-visible{outline:3px solid #0D6B3E;outline-offset:2px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.panel{max-width:420px;margin:48px auto;padding:28px;background:#fff;border:1px solid #DDE9E1;border-radius:16px;display:flex;flex-direction:column;gap:14px}
+.panel h2,.panel p{margin:0}.panel h2{font-size:22px}
+code{display:block;padding:12px;background:#E6F2EA;border-radius:10px;overflow-wrap:anywhere;user-select:all}
+.err{color:#A32020;font-weight:500;margin:0}
+.bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding-bottom:0}
+.bar .go{margin-left:auto}
+.sum{font-size:16px;margin:0}
+.order{display:grid;grid-template-columns:120px 1.3fr 1.6fr 130px 170px;gap:16px;padding:16px;background:#fff;border:1px solid #DDE9E1;border-radius:12px;margin-bottom:10px}
+.order.new{border-color:#0D6B3E}
+.order p{margin:0;overflow-wrap:anywhere}.order small{color:#3C5246;font-size:13px}
+.order a{color:#0A5A34;font-weight:600}.order .total{font-size:17px;font-weight:700}
+.order select{width:100%}.new select{background:#E6F2EA;font-weight:600}
+@media (max-width:900px){.order{grid-template-columns:1fr 1fr}.order>.who,.order>.what{grid-column:1/-1}.bar .go{margin-left:0}.wrap{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="images/logo-teal.png" alt="DENTISTE'"><h1>Захиалгууд</h1><button id="logout" hidden>Гарах</button></div></header>
+
+<div class="panel" id="off" hidden><h2>Тохиргоо дутуу байна</h2><p>firebase-config.js файлд Firebase тохиргоог оруулсны дараа энэ хуудас ажиллана.</p></div>
+
+<form class="panel" id="login" hidden novalidate>
+<h2>Админ нэвтрэх</h2>
+<label>Имэйл<input id="mail" type="email" autocomplete="email"></label>
+<label>Нууц үг<input id="pass" type="password" autocomplete="current-password"></label>
+<p class="err" id="login-err" role="alert" hidden></p>
+<button class="go">Нэвтрэх</button>
+</form>
+
+<div class="panel" id="denied" hidden><h2>Админ эрх алга</h2><p>Энэ бүртгэлд админ эрх өгөхийн тулд доорх дугаарыг Firebase дээрх <strong>admins</strong> хэсэгт нэмнэ.</p><code id="uid"></code><button id="recheck">Дахин шалгах</button></div>
+
+<main id="main" hidden>
+<div class="wrap bar">
+<label>Эхлэх өдөр<input type="date" id="from"></label>
+<label>Дуусах өдөр<input type="date" id="to"></label>
+<label>Төлөв<select id="filter"><option value="">Бүгд</option></select></label>
+<button class="go" id="excel">Excel татах</button>
+</div>
+<div class="wrap"><p class="sum" id="sum" role="status"></p><p class="err" id="err" role="alert" hidden></p></div>
+<div class="wrap" id="list" style="padding-top:0"></div>
+</main>
+
+<script src="products.js"></script>
+<script src="vendor/write-excel-file.min.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

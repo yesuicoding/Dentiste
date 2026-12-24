@@ -1,0 +1,150 @@
+// Customer accounts and orders. index.html works without this file's features
+// until firebase-config.js is filled in.
+import { firebaseConfig } from './firebase-config.js';
+
+if (firebaseConfig) start();
+
+async function start() {
+  const V = 'https://www.gstatic.com/firebasejs/13.5.1/';
+  const [{ initializeApp }, A, F] = await Promise.all([
+    import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore-lite.js')
+  ]);
+  const app = initializeApp(firebaseConfig);
+  const auth = A.getAuth(app), db = F.getFirestore(app);
+
+  const S = {
+    mn: {
+      login: 'Нэвтрэх', register: 'Бүртгүүлэх', account: 'Миний захиалга', logout: 'Гарах', close: 'Хаах',
+      why: 'Захиалга өгөхийн тулд нэвтэрнэ үү. Бүртгэлгүй бол шинээр бүртгүүлээрэй.',
+      name: 'Нэр', phone: 'Утасны дугаар', email: 'Имэйл', pass: 'Нууц үг', passNew: 'Нууц үг (6-аас дээш тэмдэгт)',
+      forgot: 'Нууц үгээ мартсан', resetSent: 'Нууц үг сэргээх холбоосыг имэйл рүү тань илгээлээ. Спам хавтсаа бас шалгаарай.',
+      needEmail: 'Эхлээд имэйлээ бичнэ үү.', needName: 'Нэрээ бичнэ үү.', needPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.',
+      none: 'Танд одоогоор захиалга алга.', loading: 'Ачаалж байна…', loadFail: 'Захиалгыг ачаалж чадсангүй. Интернэтээ шалгаад дахин нээнэ үү.',
+      sending: 'Илгээж байна…', done: 'Захиалга хүлээн авлаа', doneText: 'Бид удахгүй тантай утсаар холбогдож баталгаажуулна.', no: 'Захиалгын дугаар', mine: 'Миний захиалгыг харах',
+      fail: 'Захиалга илгээгдсэнгүй. Дахин оролдох эсвэл мессежээр илгээнэ үү.', viaSms: 'Мессежээр илгээх',
+      status: { new: 'Шинэ', confirmed: 'Баталгаажсан', delivered: 'Хүргэгдсэн', cancelled: 'Цуцлагдсан' },
+      err: { 'auth/invalid-credential': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/wrong-password': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/user-not-found': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/email-already-in-use': 'Энэ имэйл бүртгэлтэй байна. "Нэвтрэх" хэсгээр орно уу.', 'auth/weak-password': 'Нууц үг хамгийн багадаа 6 тэмдэгт байна.', 'auth/invalid-email': 'Имэйл хаяг буруу байна.', 'auth/missing-password': 'Нууц үгээ бичнэ үү.', 'auth/missing-email': 'Имэйлээ бичнэ үү.', 'auth/too-many-requests': 'Хэт олон удаа оролдлоо. Түр хүлээгээд дахин оролдоно уу.', 'auth/network-request-failed': 'Интернэт холболтоо шалгана уу.' },
+      other: 'Алдаа гарлаа. Дахин оролдоно уу.'
+    },
+    en: {
+      login: 'Log in', register: 'Sign up', account: 'My orders', logout: 'Log out', close: 'Close',
+      why: 'Log in to place your order, or sign up if you are new.',
+      name: 'Name', phone: 'Phone number', email: 'Email', pass: 'Password', passNew: 'Password (6 characters or more)',
+      forgot: 'Forgot password', resetSent: 'We emailed you a link to reset your password. Check your spam folder too.',
+      needEmail: 'Enter your email first.', needName: 'Enter your name.', needPhone: 'Enter your 8-digit phone number.',
+      none: 'You have no orders yet.', loading: 'Loading…', loadFail: 'Your orders could not be loaded. Check your connection and open this again.',
+      sending: 'Sending…', done: 'Order received', doneText: 'We will call you soon to confirm.', no: 'Order number', mine: 'See my orders',
+      fail: 'The order was not sent. Try again, or send it by text message.', viaSms: 'Send by text message',
+      status: { new: 'New', confirmed: 'Confirmed', delivered: 'Delivered', cancelled: 'Cancelled' },
+      err: { 'auth/invalid-credential': 'Wrong email or password.', 'auth/wrong-password': 'Wrong email or password.', 'auth/user-not-found': 'Wrong email or password.', 'auth/email-already-in-use': 'This email already has an account. Log in instead.', 'auth/weak-password': 'Use at least 6 characters.', 'auth/invalid-email': 'That email address is not valid.', 'auth/missing-password': 'Enter your password.', 'auth/missing-email': 'Enter your email.', 'auth/too-many-requests': 'Too many attempts. Wait a little and try again.', 'auth/network-request-failed': 'Check your internet connection.' },
+      other: 'Something went wrong. Try again.'
+    }
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const s = () => S[shop.lang()];
+  const shortNo = id => id.slice(0, 6).toUpperCase();
+  const okPhone = v => /^(976)?\d{8}$/.test(v.replace(/\D/g, ''));
+
+  const box = $('account'), btn = $('account-btn');
+  let user = null, view = 'login', pending = null, orders = null, doneId = '';
+
+  function drawButton() { btn.hidden = false; btn.textContent = user ? s().account : s().login; }
+  const field = (id, label, type, auto) => `<label class="fld">${label}<input id="${id}" maxlength="${type === 'tel' ? 20 : 100}" type="${type}" autocomplete="${auto}"></label>`;
+
+  function draw() {
+    const t = s();
+    const x = `<button type="button" class="close" data-act="close" aria-label="${t.close}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>`;
+    if (view === 'orders') {
+      const list = orders === null ? `<p>${t.loading}</p>` : orders === false ? `<p class="err">${t.loadFail}</p>` : !orders.length ? `<p>${t.none}</p>`
+        : orders.map(o => `<div class="past"><div><strong>${shortNo(o.id)}</strong><span class="tag">${t.status[o.status] || esc(o.status)}</span></div><p>${o.date.toLocaleDateString('sv')}</p><p>${o.items.map(i => `${esc(shop.name(i.no) || i.name)}: ${i.qty}`).join('<br>')}</p><strong>${money(o.total)}</strong></div>`).join('');
+      box.innerHTML = `<div class="body"><h2 id="account-title">${t.account}</h2><p>${esc(user.email)}</p>${list}<button type="button" class="main-btn alt-btn" data-act="logout">${t.logout}</button></div>${x}`;
+      return;
+    }
+    const reg = view === 'register';
+    box.innerHTML = `<form class="body" novalidate><h2 id="account-title">${reg ? t.register : t.login}</h2>${pending ? `<p>${t.why}</p>` : ''}
+<div class="tabs"><button type="button" data-act="login" aria-pressed="${!reg}">${t.login}</button><button type="button" data-act="register" aria-pressed="${reg}">${t.register}</button></div>
+${reg ? field('a-name', t.name, 'text', 'name') + field('a-phone', t.phone, 'tel', 'tel') : ''}${field('a-email', t.email, 'email', 'email')}${field('a-pass', reg ? t.passNew : t.pass, 'password', reg ? 'new-password' : 'current-password')}
+<p class="err" id="a-err" role="alert" hidden></p><button class="main-btn" type="submit">${reg ? t.register : t.login}</button>
+${reg ? '' : `<button type="button" class="link-btn" data-act="forgot">${t.forgot}</button>`}</form>${x}`;
+    if (reg) { $('a-name').value = $('f-name').value; $('a-phone').value = $('f-phone').value; }
+  }
+  function show(next) { view = next; draw(); if (!box.open) box.showModal(); if (view === 'orders') loadOrders(); }
+  function say(message, good) { const e = $('a-err'); e.textContent = message; e.classList.toggle('good', !!good); e.hidden = false; }
+  const sayError = e => say(s().err[e.code] || s().other);
+
+  async function loadOrders() {
+    orders = null; draw();
+    try {
+      const snap = await F.getDocs(F.query(F.collection(db, 'orders'), F.where('uid', '==', user.uid)));
+      orders = snap.docs.map(d => ({ id: d.id, ...d.data(), date: d.data().createdAt.toDate() })).sort((a, b) => b.date - a.date);
+    } catch (e) { orders = false; }
+    if (box.open && view === 'orders') draw();
+  }
+
+  btn.onclick = () => { pending = null; show(user ? 'orders' : 'login'); };
+  box.addEventListener('close', () => { pending = null; });
+  box.onclick = async e => {
+    if (e.target === box) return box.close();
+    const act = e.target.closest('[data-act]')?.dataset.act;
+    if (act === 'close') box.close();
+    else if (act === 'login' || act === 'register') { const mail = $('a-email').value; show(act); $('a-email').value = mail; }
+    else if (act === 'logout') { await A.signOut(auth); box.close(); }
+    else if (act === 'forgot') {
+      const mail = $('a-email').value.trim();
+      if (!mail) return say(s().needEmail);
+      try { auth.languageCode = shop.lang(); await A.sendPasswordResetEmail(auth, mail); say(s().resetSent, true); } catch (err) { sayError(err); }
+    }
+  };
+  box.addEventListener('submit', async e => {
+    e.preventDefault();
+    const reg = view === 'register', mail = $('a-email').value.trim(), pass = $('a-pass').value;
+    const name = reg && $('a-name').value.trim(), phone = reg && $('a-phone').value.trim();
+    if (reg && !name) return say(s().needName);
+    if (reg && !okPhone(phone)) return say(s().needPhone);
+    const send = box.querySelector('[type=submit]'); send.disabled = true;
+    try {
+      const cred = reg ? await A.createUserWithEmailAndPassword(auth, mail, pass) : await A.signInWithEmailAndPassword(auth, mail, pass);
+      user = cred.user;
+      if (reg) { $('f-name').value ||= name; $('f-phone').value ||= phone; await saveProfile({ name, phone }); }
+      const order = pending; box.close();
+      if (order) sendOrder(order);
+    } catch (err) { sayError(err); send.disabled = false; }
+  });
+
+  // The profile only saves typing next time, so a failure here never blocks an order
+  const saveProfile = data => F.setDoc(F.doc(db, 'users', user.uid), data, { merge: true }).catch(() => {});
+  A.onAuthStateChanged(auth, async u => {
+    user = u; drawButton();
+    if (!u) return;
+    try {
+      const p = (await F.getDoc(F.doc(db, 'users', u.uid))).data();
+      if (p) for (const k of ['name', 'phone', 'address']) { const el = $({ name: 'f-name', phone: 'f-phone', address: 'f-addr' }[k]); if (!el.value && p[k]) el.value = p[k]; }
+    } catch (e) {}
+  });
+
+  async function sendOrder(o) {
+    const send = $('send-btn'), label = send.firstElementChild;
+    send.disabled = true; label.textContent = s().sending; $('order-fail').hidden = true;
+    try {
+      const ref = await F.addDoc(F.collection(db, 'orders'), { ...o, uid: user.uid, email: user.email, status: 'new', createdAt: F.serverTimestamp() });
+      saveProfile({ name: o.name, phone: o.phone, address: o.address });
+      doneId = shortNo(ref.id); shop.clear(); $('form').hidden = true; $('done').hidden = false; drawDone(); $('done-title').focus();
+    } catch (e) { drawFail(); $('order-fail').hidden = false; }
+    send.disabled = false; label.textContent = shop.text('order');
+  }
+  function drawDone() {
+    const t = s();
+    $('done').innerHTML = `<h3 id="done-title" tabindex="-1">${t.done}</h3><p>${t.no}: <strong>${doneId}</strong></p><p>${t.doneText}</p><button type="button" class="main-btn alt-btn" id="see-mine">${t.mine}</button>`;
+    $('see-mine').onclick = () => show(user ? 'orders' : 'login');
+  }
+  function drawFail() {
+    $('order-fail').innerHTML = `<p class="err" role="alert">${s().fail}</p><button type="button" class="main-btn alt-btn" id="sms-instead">${s().viaSms}</button>`;
+    $('sms-instead').onclick = shop.bySms;
+  }
+
+  $('send-btn').firstElementChild.dataset.t = 'order';
+  shop.submit = o => { if (user) sendOrder(o); else { pending = o; show('register'); } };
+  shop.onRender = () => { drawButton(); if (box.open) draw(); drawFail(); drawDone(); };
+  shop.redraw();
+}

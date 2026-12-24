@@ -38,6 +38,24 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 .link-btn{border:0;background:none;padding:10px 0;font:500 14px Inter,sans-serif;color:#3C5246;text-decoration:underline;cursor:pointer}
 .err{color:#A32020;font-size:14px;font-weight:500;margin:0}
 [hidden]{display:none!important}
+#account{border:0;padding:0;border-radius:20px;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:#10291D;background:#fff;font-family:Inter,system-ui,sans-serif}
+#account::backdrop{background:rgba(16,41,29,.55)}
+#account .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:999px;background:none;color:#10291D;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#account .body{padding:28px;display:flex;flex-direction:column;gap:14px}
+#account h2,#done h3{margin:0;padding-right:36px;font:800 24px/1.25 Manrope,sans-serif;outline:0}
+#account p,#done p{margin:0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#done{display:flex;flex-direction:column;gap:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid #BCD5C4;border-radius:999px;padding:3px}
+.tabs button{min-height:44px;border:0;border-radius:999px;background:none;color:#10291D;font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#E6F2EA;color:#0A5A34}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.fld input{padding:14px;border:1px solid #BCD5C4;border-radius:12px;font:16px Inter,sans-serif}
+.err.good{color:#0A5A34}
+.past{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid #DDE9E1}
+.past>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:13px;font-weight:600;color:#0A5A34;background:#E6F2EA;padding:4px 10px;border-radius:999px}
+.main-btn:disabled{opacity:.6;cursor:default}
+#account-btn{min-height:44px;border:1px solid #BCD5C4;border-radius:999px;background:#fff;color:#10291D;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer}
 @media (max-width:640px){#product .cols{grid-template-columns:1fr}#product .cols>img{height:200px;object-fit:contain}#product .info{padding:20px}}
 </style>
 </head>
@@ -56,11 +74,12 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <a href="#tips" style="color: #10291D; text-decoration: none"><span data-t="navTips"></span></a>
 <a href="#contact" style="color: #10291D; text-decoration: none"><span data-t="navContact"></span></a>
 </div>
-<div style="display: flex; align-items: center; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <div role="group" aria-label="Language" style="display: flex; border: 1px solid #BCD5C4; border-radius: 999px; padding: 3px">
 <button type="button" id="btn-mn" aria-pressed="true" style="border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; ">МН</button>
 <button type="button" id="btn-en" aria-pressed="false" style="border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; ">EN</button>
 </div>
+<button type="button" id="account-btn" hidden></button>
 <a class="btn" href="#contact" style="background: #0D6B3E; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px"><span data-t="cart"></span><span id="cart-count"></span></a>
 </div>
 </nav>
@@ -149,16 +168,18 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <button class="link-btn" type="button" id="edit-btn"><span data-t="edit"></span></button>
 </div>
 </div>
+<div id="done" role="status" hidden></div>
 <form id="form" novalidate>
 <div style="display: flex; flex-direction: column; gap: 16px">
 <h3 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 22px"><span data-t="cartTitle"></span></h3>
 <div id="cart"></div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fName"></span><input id="f-name" type="text" autocomplete="name" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fPhone"></span><input id="f-phone" type="tel" autocomplete="tel" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fAddr"></span><input id="f-addr" type="text" autocomplete="street-address" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fMsg"></span><textarea id="f-msg" rows="3" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fName"></span><input id="f-name" maxlength="100" type="text" autocomplete="name" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fPhone"></span><input id="f-phone" maxlength="20" type="tel" autocomplete="tel" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fAddr"></span><input id="f-addr" maxlength="300" type="text" autocomplete="street-address" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600"><span data-t="fMsg"></span><textarea id="f-msg" maxlength="1000" rows="3" style="padding: 14px; border: 1px solid #BCD5C4; border-radius: 12px; font: 16px Inter, sans-serif; resize: vertical"></textarea></label>
 <p class="err" id="form-err" role="alert" hidden></p>
 <button class="main-btn" type="submit" id="send-btn"><span data-t="fSend"></span></button>
+<div id="order-fail" hidden></div>
 </div>
 </form>
 </div>
@@ -173,6 +194,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </footer>
 
 </div>
+<dialog id="account" aria-labelledby="account-title"></dialog>
 <dialog id="product" aria-labelledby="product-name"></dialog>
 <template id="tpl-stats" data-alias="st">
 <div style="background: #E6F2EA; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px">
@@ -217,6 +239,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </div>
 </template>
 
+<script src="products.js"></script>
 <script>
 const T = {
       mn: {
@@ -234,15 +257,15 @@ const T = {
         benefits: [
           { title: 'Бүх насныханд', text: 'Хүүхэд, том хүн бүрт тохирсон шүдний оо, сойз.' },
           { title: 'Ургамлын ханд', text: 'Ургамлын ханд, витамин C, ксилит агуулсан найрлагууд.' },
-          { title: 'Хялбар захиалга', text: 'Бүтээгдэхүүнээ сонгоод, захиалгаа мессеж эсвэл утсаар өгөөрэй.' }
+          { title: 'Хялбар захиалга', text: 'Бүтээгдэхүүнээ сонгоод, энэ хуудсаар эсвэл утсаар захиалаарай.' }
         ],
         prodTitle: 'Бүтээгдэхүүн', prodSub: '4 төрлийн шүдний оо, 1 сойз. Өөрт тохирохоо сонгоорой.', price: '[ҮНЭ] ₮',
         prods: [
-          { tag: 'Шүдний оо', name: 'Премиум арчилгааны шүдний оо', official: "DENTISTE' Premium Toothpaste", price: '49,900₮', desc: 'Дээд зэрэглэлийн арчилгаа нэг дор! Пробиотик болон цайрын инновацлаг найрлагатай энэ шүдний оо амны хөндийг бүрэн цэвэрлэж, ашигтай бактерийг хадгална.', feats: ['Пробиотик + цайр', 'Фтор, CPC агуулсан', 'Чулуу, өнгөр тогтохоос сэргийлнэ'] },
-          { tag: 'Цайруулах', name: 'Цайруулах шүдний оо', official: "DENTISTE' Premium & Natural White", price: '46,900₮', desc: 'Шүдийг цайруулж, шүдний паалангийн эрдсийг нөхөн сэргээхэд туслах нано гидроксиапатит (HAP) агуулсан шүдний оо.', feats: ['Нано гидроксиапатит (HAP)', '2 долоо хоногт цайрсан үр дүн', 'Кофе, цайны толбыг арилгана'] },
-          { tag: 'Шөнө', name: 'Шөнийн шүдний оо', official: "DENTISTE' Nighttime Toothpaste", price: '39,900₮', desc: '14 төрлийн байгалийн ханд, витамин C, ксилитол агуулсан. Унтахын өмнө хэрэглэвэл өглөөний эвгүй үнэрийг 93% бууруулдаг нь батлагдсан.', feats: ['14 төрлийн байгалийн ханд', 'Витамин C + ксилитол', 'Фторгүй найрлага'] },
-          { tag: 'Хүүхдэд', name: 'Хүүхдийн шүдний оо', official: "DENTISTE' Kids Mixed Fruit", price: '33,900₮', desc: 'Өдөр тутмын хамгаалалт. 1500 ppm фтор агуулсан, шүдний паалангаа хамгаалж, бактерийн өсөлтийг сааруулна. Холимог жимсний амттай.', feats: ['1500 ppm фтор', '6-аас дээш насны хүүхдэд', 'SLS-гүй найрлага'] },
-          { tag: 'Сойз', name: 'Зөөлөн үстэй сойз', official: "DENTISTE' Premium Toothbrush", price: '14,900₮', desc: 'Бактер үржихгүй зөөлөн үстэй сойз. Өдөр бүр шүдээ эвтэйхэн угаагаарай.', feats: ['Зөөлөн, нарийн үс', 'Өнгөр, бактерийг цэвэрлэнэ', 'Цэнхэр, ногоон, ягаан өнгө'] }
+          { tag: 'Шүдний оо', name: 'Премиум арчилгааны шүдний оо', official: "DENTISTE' Premium Toothpaste", desc: 'Дээд зэрэглэлийн арчилгаа нэг дор! Пробиотик болон цайрын инновацлаг найрлагатай энэ шүдний оо амны хөндийг бүрэн цэвэрлэж, ашигтай бактерийг хадгална.', feats: ['Пробиотик + цайр', 'Фтор, CPC агуулсан', 'Чулуу, өнгөр тогтохоос сэргийлнэ'] },
+          { tag: 'Цайруулах', name: 'Цайруулах шүдний оо', official: "DENTISTE' Premium & Natural White", desc: 'Шүдийг цайруулж, шүдний паалангийн эрдсийг нөхөн сэргээхэд туслах нано гидроксиапатит (HAP) агуулсан шүдний оо.', feats: ['Нано гидроксиапатит (HAP)', '2 долоо хоногт цайрсан үр дүн', 'Кофе, цайны толбыг арилгана'] },
+          { tag: 'Шөнө', name: 'Шөнийн шүдний оо', official: "DENTISTE' Nighttime Toothpaste", desc: '14 төрлийн байгалийн ханд, витамин C, ксилитол агуулсан. Унтахын өмнө хэрэглэвэл өглөөний эвгүй үнэрийг 93% бууруулдаг нь батлагдсан.', feats: ['14 төрлийн байгалийн ханд', 'Витамин C + ксилитол', 'Фторгүй найрлага'] },
+          { tag: 'Хүүхдэд', name: 'Хүүхдийн шүдний оо', official: "DENTISTE' Kids Mixed Fruit", desc: 'Өдөр тутмын хамгаалалт. 1500 ppm фтор агуулсан, шүдний паалангаа хамгаалж, бактерийн өсөлтийг сааруулна. Холимог жимсний амттай.', feats: ['1500 ppm фтор', '6-аас дээш насны хүүхдэд', 'SLS-гүй найрлага'] },
+          { tag: 'Сойз', name: 'Зөөлөн үстэй сойз', official: "DENTISTE' Premium Toothbrush", desc: 'Бактер үржихгүй зөөлөн үстэй сойз. Өдөр бүр шүдээ эвтэйхэн угаагаарай.', feats: ['Зөөлөн, нарийн үс', 'Өнгөр, бактерийг цэвэрлэнэ', 'Цэнхэр, ногоон, ягаан өнгө'] }
         ],
         tipsTitle: 'Зөв угаах 3 алхам',
         tips: [
@@ -250,7 +273,7 @@ const T = {
           { big: '45°', title: 'Зөв өнцөг', text: 'Сойзоо буйланд 45 градус налуулж, зөөлөн эргэлдүүлнэ.' },
           { big: '3 сар', title: 'Сойзоо сольж байгаарай', text: 'Сойзоо 3 сар тутам шинэчилнэ.' }
         ],
-        contactTitle: 'Захиалга, асуулт', contactSub: 'Бүтээгдэхүүнээ сонгоод захиалгаа мессежээр илгээгээрэй. Асуулт байвал утсаар холбогдоно уу.',
+        contactTitle: 'Захиалга, асуулт', contactSub: 'Бүтээгдэхүүнээ сонгоод захиалгаа өгөөрэй. Асуулт байвал утсаар холбогдоно уу.',
         addr: 'УБ хот, СБД, 11-р хороо, Про ван оффис, 1503 тоот', hours: 'Даваа–Баасан 10:00–18:00',
         phoneLabel: 'Утас', addrLabel: 'Хаяг', hoursLabel: 'Ажлын цаг', city: 'Улаанбаатар',
         fName: 'Нэр', fPhone: 'Утасны дугаар', fAddr: 'Хүргэлтийн хаяг', fMsg: 'Нэмэлт тайлбар (сойзны өнгө гэх мэт)', fSend: 'Захиалга бэлдэх',
@@ -277,15 +300,15 @@ const T = {
         benefits: [
           { title: 'For all ages', text: 'Toothpaste and brushes for kids and adults alike.' },
           { title: 'Natural extracts', text: 'Formulas with natural extracts, vitamin C and xylitol.' },
-          { title: 'Easy ordering', text: 'Choose your products, then order by text message or phone.' }
+          { title: 'Easy ordering', text: 'Choose your products, then order on this page or by phone.' }
         ],
         prodTitle: 'Products', prodSub: '4 toothpastes and 1 toothbrush. Pick the one that suits you.', price: '[PRICE] ₮',
         prods: [
-          { tag: 'Toothpaste', name: 'Premium Care toothpaste', official: "DENTISTE' Premium Toothpaste", price: '49,900₮', desc: 'Premium care in one tube. With an innovative probiotic and zinc formula, it cleans the whole mouth thoroughly while keeping the good bacteria.', feats: ['Probiotics + zinc', 'Contains fluoride and CPC', 'Helps prevent tartar and plaque'] },
-          { tag: 'Whitening', name: 'Whitening toothpaste', official: "DENTISTE' Premium & Natural White", price: '46,900₮', desc: 'A toothpaste with nano-hydroxyapatite (HAP) that whitens teeth and helps restore minerals to tooth enamel.', feats: ['Nano-hydroxyapatite (HAP)', 'Whiter-looking teeth in 2 weeks', 'Removes coffee and tea stains'] },
-          { tag: 'Night', name: 'Nighttime toothpaste', official: "DENTISTE' Nighttime Toothpaste", price: '39,900₮', desc: 'With 14 natural extracts, vitamin C and xylitol. Used before bed, it is proven to cut morning breath by 93%.', feats: ['14 natural extracts', 'Vitamin C + xylitol', 'Fluoride-free formula'] },
-          { tag: 'Kids', name: 'Kids toothpaste', official: "DENTISTE' Kids Mixed Fruit", price: '33,900₮', desc: 'Everyday protection. With 1500 ppm fluoride, it protects enamel and slows bacterial growth. Mixed fruit flavour.', feats: ['1500 ppm fluoride', 'For children 6 and up', 'SLS-free formula'] },
-          { tag: 'Toothbrush', name: 'Soft toothbrush', official: "DENTISTE' Premium Toothbrush", price: '14,900₮', desc: 'A soft-bristle brush that keeps bacteria from growing. Brush comfortably every day.', feats: ['Soft, fine bristles', 'Removes plaque and bacteria', 'Blue, green and pink'] }
+          { tag: 'Toothpaste', name: 'Premium Care toothpaste', official: "DENTISTE' Premium Toothpaste", desc: 'Premium care in one tube. With an innovative probiotic and zinc formula, it cleans the whole mouth thoroughly while keeping the good bacteria.', feats: ['Probiotics + zinc', 'Contains fluoride and CPC', 'Helps prevent tartar and plaque'] },
+          { tag: 'Whitening', name: 'Whitening toothpaste', official: "DENTISTE' Premium & Natural White", desc: 'A toothpaste with nano-hydroxyapatite (HAP) that whitens teeth and helps restore minerals to tooth enamel.', feats: ['Nano-hydroxyapatite (HAP)', 'Whiter-looking teeth in 2 weeks', 'Removes coffee and tea stains'] },
+          { tag: 'Night', name: 'Nighttime toothpaste', official: "DENTISTE' Nighttime Toothpaste", desc: 'With 14 natural extracts, vitamin C and xylitol. Used before bed, it is proven to cut morning breath by 93%.', feats: ['14 natural extracts', 'Vitamin C + xylitol', 'Fluoride-free formula'] },
+          { tag: 'Kids', name: 'Kids toothpaste', official: "DENTISTE' Kids Mixed Fruit", desc: 'Everyday protection. With 1500 ppm fluoride, it protects enamel and slows bacterial growth. Mixed fruit flavour.', feats: ['1500 ppm fluoride', 'For children 6 and up', 'SLS-free formula'] },
+          { tag: 'Toothbrush', name: 'Soft toothbrush', official: "DENTISTE' Premium Toothbrush", desc: 'A soft-bristle brush that keeps bacteria from growing. Brush comfortably every day.', feats: ['Soft, fine bristles', 'Removes plaque and bacteria', 'Blue, green and pink'] }
         ],
         tipsTitle: '3 steps to brushing right',
         tips: [
@@ -293,7 +316,7 @@ const T = {
           { big: '45°', title: 'The right angle', text: 'Tilt the brush 45° toward the gums and use gentle circles.' },
           { big: '3 mo', title: 'Replace your brush', text: 'Switch to a new brush every 3 months.' }
         ],
-        contactTitle: 'Orders & questions', contactSub: 'Choose your products and send us the order by text message. For questions, give us a call.',
+        contactTitle: 'Orders & questions', contactSub: 'Choose your products and place your order. For questions, give us a call.',
         addr: 'Pro One office, room 1503, 11th khoroo, Sukhbaatar district, Ulaanbaatar', hours: 'Monday–Friday 10:00–18:00',
         phoneLabel: 'Phone', addrLabel: 'Address', hoursLabel: 'Hours', city: 'Ulaanbaatar',
         fName: 'Name', fPhone: 'Phone number', fAddr: 'Delivery address', fMsg: 'Notes (brush colour, for example)', fSend: 'Prepare order',
@@ -306,7 +329,7 @@ const T = {
         rights: 'All rights reserved.'
       }
     };
-const IMGS=['images/premium.jpg','images/white.jpg','images/night.jpg','images/kids.jpg','images/brush.jpg'];
+const IMGS=PRODUCTS.map(p=>p.img);
 let lang='mn', open=-1, qty=1, justAdded=false, cart={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -318,7 +341,7 @@ function fill(tpl,alias,item,t){
 function render(next){
   lang=next; const t=T[lang]; document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]??''});
-  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i],no:i+1})),tips:t.tips,stats:t.stats};
+  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i],no:i+1,price:money(PRODUCTS[i].price)})),tips:t.tips,stats:t.stats};
   document.querySelectorAll('[data-loop]').forEach(box=>{
     const tp=document.getElementById('tpl-'+box.dataset.loop);
     box.innerHTML=data[box.dataset.loop].map(it=>fill(tp.innerHTML,tp.dataset.alias,it,t)).join('');
@@ -326,15 +349,14 @@ function render(next){
   const on=lang==='mn', mn=document.getElementById('btn-mn'), en=document.getElementById('btn-en');
   mn.style.background=on?'#0D6B3E':'transparent'; mn.style.color=on?'#FFFFFF':'#10291D'; mn.setAttribute('aria-pressed',on);
   en.style.background=on?'transparent':'#0D6B3E'; en.style.color=on?'#10291D':'#FFFFFF'; en.setAttribute('aria-pressed',!on);
-  $('form-err').hidden=true; renderCart(); renderProduct(); renderOrder();
+  $('form-err').hidden=true; renderCart(); renderProduct(); renderOrder(); if(window.shop?.onRender) shop.onRender();
 }
 document.getElementById('btn-mn').onclick=()=>render('mn');
 document.getElementById('btn-en').onclick=()=>render('en');
 
 // Cart: {product index: quantity}, kept in the browser between visits
 const MAX=99;
-const price=i=>Number(T.mn.prods[i].price.replace(/\D/g,''));
-const money=n=>String(n).replace(/\B(?=(\d{3})+$)/g,',')+'₮';
+const price=i=>PRODUCTS[i].price;
 const items=()=>Object.keys(cart).map(Number);
 const total=()=>items().reduce((sum,i)=>sum+price(i)*cart[i],0);
 function loadCart(){
@@ -414,7 +436,7 @@ box.addEventListener('close',()=>{
 addEventListener('hashchange',syncProduct);
 
 // Order: the page writes the message, the customer sends it
-function showForm(){ $('form').hidden=false; $('sent').hidden=true; }
+function showForm(){ $('form').hidden=false; $('sent').hidden=true; $('done').hidden=true; }
 function fail(key,el){
   const err=$('form-err'); err.textContent=T[lang][key]; err.hidden=false; if(el) el.focus();
 }
@@ -431,9 +453,16 @@ $('form').onsubmit=e=>{
   if(!items().length) return fail('errCart');
   if(!$('f-name').value.trim()) return fail('errName',$('f-name'));
   if(!/^(976)?\d{8}$/.test($('f-phone').value.replace(/\D/g,''))) return fail('errPhone',$('f-phone'));
-  $('form-err').hidden=true; renderOrder();
-  $('form').hidden=true; $('sent').hidden=false; $('sent-title').focus();
+  $('form-err').hidden=true;
+  if(!shop.submit) return bySms();
+  const v=id=>$(id).value.trim();
+  shop.submit({name:v('f-name'),phone:v('f-phone'),address:v('f-addr'),note:v('f-msg'),total:total(),
+    items:items().map(i=>({no:i+1,name:PRODUCTS[i].name,qty:cart[i],price:price(i)}))});
 };
+function bySms(){ renderOrder(); $('form').hidden=true; $('sent').hidden=false; $('sent-title').focus(); }
+// What shop.js needs from this page. It sets submit and onRender once accounts are switched on.
+window.shop={lang:()=>lang, text:k=>T[lang][k], name:no=>T[lang].prods[no-1]?.name, redraw:()=>render(lang), bySms,
+  clear(){ cart={}; setQty(0,0); $('f-msg').value=''; }, submit:null, onRender:null};
 $('edit-btn').onclick=showForm;
 $('copy-btn').onclick=async()=>{
   const label=$('copy-btn').firstElementChild;
@@ -446,6 +475,7 @@ loadCart();
 render('mn');
 syncProduct();
 </script>
+<script type="module" src="shop.js"></script>
 
 </body>
 </html>
