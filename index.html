@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DENTISTE' Mongolia</title>
 <meta name="description" content="DENTISTE' Mongolia — Тайландын алдарт шүдний оо, сойз.">
-<link rel="icon" href="images/logo-teal.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yesuicoding.github.io/Dentiste/">
+<meta property="og:title" content="DENTISTE' Mongolia">
+<meta property="og:description" content="Тайландын алдарт шүдний оо, сойз. Онлайнаар захиалаарай.">
+<meta property="og:image" content="https://yesuicoding.github.io/Dentiste/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Manrope:wght@500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -56,82 +64,97 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 .tag{font-size:13px;font-weight:600;color:#0A5A34;background:#E6F2EA;padding:4px 10px;border-radius:999px}
 .main-btn:disabled{opacity:.6;cursor:default}
 #account-btn{min-height:44px;border:1px solid #BCD5C4;border-radius:999px;background:#fff;color:#10291D;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer}
+html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #DDE9E1}
+.bar{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
+.logo img{display:block;height:36px;width:auto}
+.menu{flex:1;display:flex;align-items:center;gap:20px;font-size:15px;font-weight:500}
+.menu>a{color:#10291D;text-decoration:none;white-space:nowrap}
+.menu>a:first-child{margin-left:auto}
+.menu>a:hover{color:#0D6B3E}
+.lang{display:flex;margin-left:auto;border:1px solid #BCD5C4;border-radius:999px;padding:3px}
+.lang button{border:0;border-radius:999px;padding:8px 12px;min-height:36px;background:none;color:#10291D;font:600 13px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#0D6B3E;color:#fff}
+#account-btn{white-space:nowrap}
+#cart-count{white-space:pre}
+.cart-link{min-height:44px;padding:8px 20px;font-size:15px;white-space:nowrap}
+#menu-btn{display:none;width:44px;height:44px;border:1px solid #BCD5C4;border-radius:999px;background:#fff;color:#10291D;cursor:pointer;align-items:center;justify-content:center;padding:0}
+.hero-img{min-height:560px}
+.shot{aspect-ratio:1/1;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.stat{background:#E6F2EA;border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:4px}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid #DDE9E1}
+.faq summary{padding:18px 0;font-weight:600;font-size:17px;cursor:pointer}
+.faq p{margin:0;padding:0 0 20px;font-size:16px;line-height:1.6;color:#3C5246}
+@media (max-width:1260px){
+#menu-btn{display:flex}.cart-link{margin-left:auto}
+.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px;background:#fff;border-bottom:1px solid #DDE9E1;box-shadow:0 12px 24px rgba(16,41,29,.12);max-height:calc(100dvh - 70px);overflow:auto}
+.menu.open{display:flex}
+.menu>a{padding:14px 0;border-bottom:1px solid #DDE9E1;font-size:16px}.menu>a:first-child{margin-left:0}
+.lang{margin:16px 0 12px;align-self:flex-start}
+}
+@media (max-width:640px){
+.hero-img{min-height:0;height:380px}
+.shot{aspect-ratio:auto;height:240px;object-fit:contain}
+.stats{grid-template-columns:1fr;gap:10px}
+.stat{flex-direction:row;align-items:center;gap:14px;padding:12px 16px}.stat>span:first-child{min-width:64px}
+#top~section h2{font-size:28px!important}
+}
 @media (max-width:640px){#product .cols{grid-template-columns:1fr}#product .cols>img{height:200px;object-fit:contain}#product .info{padding:20px}}
 </style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #10291D; background: #F7FAF8; min-height: 100vh">
 
-<header style="background: #FFFFFF; border-bottom: 1px solid #DDE9E1">
-<nav style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #10291D">
-<img src="images/logo-teal.png" alt="DENTISTE' Plus White" style="display: block; height: 40px; width: auto">
-</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<a href="#about" style="color: #10291D; text-decoration: none"><span data-t="navAbout"></span></a>
-<a href="#products" style="color: #10291D; text-decoration: none"><span data-t="navProducts"></span></a>
-<a href="#why" style="color: #10291D; text-decoration: none"><span data-t="navWhy"></span></a>
-<a href="#tips" style="color: #10291D; text-decoration: none"><span data-t="navTips"></span></a>
-<a href="#contact" style="color: #10291D; text-decoration: none"><span data-t="navContact"></span></a>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<div role="group" aria-label="Language" style="display: flex; border: 1px solid #BCD5C4; border-radius: 999px; padding: 3px">
-<button type="button" id="btn-mn" aria-pressed="true" style="border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; ">МН</button>
-<button type="button" id="btn-en" aria-pressed="false" style="border: 0; border-radius: 999px; padding: 8px 14px; min-height: 36px; font: 600 13px Inter, sans-serif; cursor: pointer; ">EN</button>
+<header id="bar">
+<nav class="bar">
+<a href="#top" class="logo"><img src="images/logo-teal.png" alt="DENTISTE' Plus White"></a>
+<div class="menu" id="menu">
+<a href="#products"><span data-t="navProducts"></span></a>
+<a href="#about"><span data-t="navAbout"></span></a>
+<a href="#why"><span data-t="navWhy"></span></a>
+<a href="#tips"><span data-t="navTips"></span></a>
+<a href="#faq"><span data-t="navFaq"></span></a>
+<a href="#contact"><span data-t="navContact"></span></a>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" id="btn-mn" aria-pressed="true">МН</button>
+<button type="button" id="btn-en" aria-pressed="false">EN</button>
 </div>
 <button type="button" id="account-btn" hidden></button>
-<a class="btn" href="#contact" style="background: #0D6B3E; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px"><span data-t="cart"></span><span id="cart-count"></span></a>
 </div>
+<a class="main-btn cart-link" href="#contact"><span data-t="cart"></span><span id="cart-count"></span></a>
+<button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 </nav>
 </header>
 
 <section id="top" style="background: #F2F6F8">
 <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: stretch">
-<div style="flex: 1 1 480px; min-width: 0; min-height: 560px; background: #A9DED3">
+<div class="hero-img" style="flex: 1 1 480px; min-width: 0; background: #A9DED3">
 <img src="images/hero.jpg" alt="DENTISTE' Mongolia" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top">
 </div>
-<div style="flex: 1 1 480px; min-width: 0; padding: 64px 32px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px">
+<div style="flex: 1 1 480px; min-width: 0; padding: clamp(36px, 6vw, 64px) 24px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 20px">
 <p style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(16px, 1.8vw, 24px); letter-spacing: 0.02em; color: #7E6A30">A LITTLE GIFT, A NATURAL WAY TO SMILE</p>
 <h1 style="margin: 0; font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 104px); line-height: 1.05; color: #0D6B3E">Hello, Mongolia!</h1>
 <p style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: clamp(16px, 1.8vw, 24px); letter-spacing: 0.02em; color: #7E6A30">THAILAND’S BELOVED DENTISTE’ HAS ARRIVED</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px">
+<a class="btn" href="#products" style="background: #0D6B3E; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px"><span data-t="cta1"></span></a>
+<a href="#contact" style="background: #FFFFFF; color: #10291D; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid #BCD5C4"><span data-t="cta2"></span></a>
+</div>
 <div style="width: 60%; max-width: 360px; height: 1px; background: #3C5246; margin: 12px 0"></div>
 <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.7; color: #10291D"><span data-t="w1"></span></p>
 <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.7; color: #10291D"><span data-t="w2"></span></p>
 <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.7; color: #10291D"><span data-t="w3"></span></p>
 <div style="width: 60%; max-width: 360px; height: 1px; background: #3C5246; margin: 12px 0"></div>
 <p style="margin: 0; font-size: 20px; font-style: italic; color: #0D6B3E">Confident Smile. With love</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px">
-<a class="btn" href="#products" style="background: #0D6B3E; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px"><span data-t="cta1"></span></a>
-<a href="#contact" style="background: #FFFFFF; color: #10291D; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; border: 1px solid #BCD5C4"><span data-t="cta2"></span></a>
-</div>
 
 </div>
-</div>
-</section>
-
-<section id="about" style="background: #FFFFFF; border-bottom: 1px solid #DDE9E1">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 480px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #00665B">DENTISTE’ MONGOLIA</p>
-<h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="aboutTitle"></span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3C5246"><span data-t="about1"></span></p>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3C5246"><span data-t="about2"></span></p>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 8px">
-<div data-loop="stats" style="display: contents"></div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="why" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
-<h2 style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="whyTitle"></span></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
-<div data-loop="benefits" style="display: contents"></div>
 </div>
 </section>
 
 <section id="products" style="background: #FFFFFF; border-top: 1px solid #DDE9E1; border-bottom: 1px solid #DDE9E1">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px">
 <h2 style="margin: 0 0 8px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="prodTitle"></span></h2>
 <p style="margin: 0 0 32px; font-size: 17px; color: #3C5246"><span data-t="prodSub"></span></p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 24px">
@@ -140,15 +163,43 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </div>
 </section>
 
-<section id="tips" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<section id="about" style="background: #FFFFFF; border-bottom: 1px solid #DDE9E1">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 480px; min-width: 0; max-width: 860px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #00665B">DENTISTE’ MONGOLIA</p>
+<h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="aboutTitle"></span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3C5246"><span data-t="about1"></span></p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3C5246"><span data-t="about2"></span></p>
+<div class="stats">
+<div data-loop="stats" style="display: contents"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="why" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px">
+<h2 style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="whyTitle"></span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div data-loop="benefits" style="display: contents"></div>
+</div>
+</section>
+
+<section id="tips" style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px">
 <h2 style="margin: 0 0 32px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="tipsTitle"></span></h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
 <div data-loop="tips" style="display: contents"></div>
 </div>
 </section>
 
+<section id="faq" style="background: #FFFFFF; border-top: 1px solid #DDE9E1">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px">
+<h2 style="margin: 0 0 24px; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="faqTitle"></span></h2>
+<div data-loop="faq" class="faq"></div>
+</div>
+</section>
+
 <section id="contact" style="background: #E6F2EA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 80px) 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 36px"><span data-t="contactTitle"></span></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3C5246"><span data-t="contactSub"></span></p>
@@ -197,7 +248,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <dialog id="account" aria-labelledby="account-title"></dialog>
 <dialog id="product" aria-labelledby="product-name"></dialog>
 <template id="tpl-stats" data-alias="st">
-<div style="background: #E6F2EA; border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column; gap: 4px">
+<div class="stat">
 <span style="font-family: Manrope, sans-serif; font-weight: 800; font-size: 28px; color: #00665B">{{st.big}}</span>
 <span style="font-size: 14px; line-height: 1.4; color: #10291D">{{st.label}}</span>
 </div>
@@ -213,7 +264,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </template>
 <template id="tpl-products" data-alias="p">
 <article class="card" style="border: 1px solid #DDE9E1; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
-<img src="{{p.img}}" alt="{{p.name}}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-bottom: 1px solid #DDE9E1">
+<img class="shot" src="{{p.img}}" alt="{{p.name}}" loading="lazy" style="display: block; width: 100%; border-bottom: 1px solid #DDE9E1">
 <div style="padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #0A5A34; background: #E6F2EA; padding: 4px 10px; border-radius: 999px">{{p.tag}}</span>
 <h3 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25"><a href="#product-{{p.no}}">{{p.name}}</a></h3>
@@ -230,6 +281,9 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </div>
 </div>
 </article>
+</template>
+<template id="tpl-faq" data-alias="q">
+<details><summary>{{q.q}}</summary><p>{{q.a}}</p></details>
 </template>
 <template id="tpl-tips" data-alias="s">
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 20px; background: #10291D; color: #FFFFFF">
@@ -248,7 +302,7 @@ const T = {
         about1: 'DENTISTE’ бол Тайландын амны хөндийн арчилгааны дээд зэрэглэлийн брэнд. 20 гаруй жилийн өмнө Plus White нэрээр эхэлсэн бөгөөд Siam Health Group үйлдвэрлэдэг. Байгалийн гаралтай ургамлын хандыг эрхэмлэдэг гэдгээрээ онцлог.',
         about2: 'DENTISTE’ MONGOLIA баг энэ брэндийг Монголд авчирч, бүх насныханд зориулсан шүдний оо, сойзыг монгол хэрэглэгчдэд хүргэж байна.',
         stats: [ { big: '№1', label: 'Тайландын премиум шүдний оо' }, { big: '27', label: 'оронд худалдаалагддаг' }, { big: '20+', label: 'жилийн түүхтэй' } ],
-        navProducts: 'Бүтээгдэхүүн', navWhy: 'Давуу тал', navTips: 'Зөвлөгөө', navContact: 'Холбоо барих', order: 'Захиалах',
+        navProducts: 'Бүтээгдэхүүн', navWhy: 'Давуу тал', navTips: 'Зөвлөгөө', navFaq: 'Асуулт хариулт', menu: 'Цэс', navContact: 'Холбоо барих', order: 'Захиалах',
         eyebrow: "Dentiste' Plus White",
         h1: 'Эрүүл шүд, итгэлтэй инээмсэглэл',
         sub: 'Премиум, цайруулах, шөнийн, хүүхдийн шүдний оо болон зөөлөн сойз. Гэр бүлийн гишүүн бүрт тохирсон сонголт.',
@@ -273,6 +327,14 @@ const T = {
           { big: '45°', title: 'Зөв өнцөг', text: 'Сойзоо буйланд 45 градус налуулж, зөөлөн эргэлдүүлнэ.' },
           { big: '3 сар', title: 'Сойзоо сольж байгаарай', text: 'Сойзоо 3 сар тутам шинэчилнэ.' }
         ],
+        faqTitle: 'Түгээмэл асуулт',
+        faq: [
+          { q: 'Хэрхэн захиалах вэ?', a: 'Бүтээгдэхүүн дээр дарж тоо ширхэгээ сонгоод сагсанд нэмнэ. Дараа нь нэр, утас, хаягаа бөглөж "Захиалах" дарна. Анх удаа бол имэйлээрээ бүртгүүлнэ. Бид тантай утсаар холбогдож баталгаажуулна.' },
+          { q: 'Захиалгаа хаанаас харах вэ?', a: 'Нэвтэрсний дараа цэсэн дэх "Миний захиалга" хэсэгт бүх захиалга, төлөв нь харагдана.' },
+          { q: 'Аль шүдний оо фторгүй вэ?', a: 'Шөнийн шүдний оо фторгүй найрлагатай.' },
+          { q: 'Хүүхдийн шүдний оог хэдэн наснаас хэрэглэх вэ?', a: '6 ба түүнээс дээш насны хүүхдэд зориулсан.' },
+          { q: 'Захиалгаа өөрчлөх эсвэл цуцлах бол яах вэ?', a: '8018 0282 дугаар руу Даваа–Баасан гарагт 10:00–18:00 цагт залгаарай.' }
+        ],
         contactTitle: 'Захиалга, асуулт', contactSub: 'Бүтээгдэхүүнээ сонгоод захиалгаа өгөөрэй. Асуулт байвал утсаар холбогдоно уу.',
         addr: 'УБ хот, СБД, 11-р хороо, Про ван оффис, 1503 тоот', hours: 'Даваа–Баасан 10:00–18:00',
         phoneLabel: 'Утас', addrLabel: 'Хаяг', hoursLabel: 'Ажлын цаг', city: 'Улаанбаатар',
@@ -280,7 +342,7 @@ const T = {
         cart: 'Сагс', cartTitle: 'Таны сагс', cartEmpty: 'Сагс хоосон байна.', cartBrowse: 'Бүтээгдэхүүн сонгох', total: 'Нийт', totalNote: 'Хүргэлтийн төлбөр ороогүй.',
         qty: 'Тоо ширхэг', less: 'Хасах', more: 'Нэмэх', remove: 'Устгах', close: 'Хаах', pcs: 'ш',
         add: 'Сагсанд нэмэх', added: 'Сагсанд нэмэгдлээ', goCart: 'Сагс руу очих', keep: 'Үргэлжлүүлэн үзэх',
-        errCart: 'Эхлээд бүтээгдэхүүнээ сонгоно уу.', errName: 'Нэрээ бичнэ үү.', errPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.',
+        errCart: 'Эхлээд бүтээгдэхүүнээ сонгоно уу.', errName: 'Нэрээ бичнэ үү.', errPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.', errAddr: 'Хүргэлтийн хаягаа бичнэ үү.',
         readyTitle: 'Захиалга бэлэн боллоо. Одоо бидэнд илгээнэ үү.', readyText: 'Захиалга хараахан илгээгдээгүй байна. Мессежээр илгээх эсвэл 8018 0282 руу залгаж баталгаажуулна уу.',
         bySms: 'Мессежээр илгээх', copy: 'Захиалгыг хуулах', copied: 'Хуулагдлаа', byCall: '8018 0282 руу залгах', edit: 'Захиалгаа засах', orderHead: "DENTISTE' захиалга",
         rights: 'Бүх эрх хуулиар хамгаалагдсан.'
@@ -291,7 +353,7 @@ const T = {
         about1: 'DENTISTE’ is a premium oral care brand from Thailand. It started more than 20 years ago as Plus White and is made by Siam Health Group. It is known for its focus on natural herbal extracts.',
         about2: 'The DENTISTE’ MONGOLIA team brings the brand to Mongolia, offering toothpaste and toothbrushes for every age.',
         stats: [ { big: 'No.1', label: 'premium toothpaste in Thailand' }, { big: '27', label: 'countries where it is sold' }, { big: '20+', label: 'years of history' } ],
-        navProducts: 'Products', navWhy: 'Why us', navTips: 'Tips', navContact: 'Contact', order: 'Order',
+        navProducts: 'Products', navWhy: 'Why us', navTips: 'Tips', navFaq: 'Questions', menu: 'Menu', navContact: 'Contact', order: 'Order',
         eyebrow: "Dentiste' Plus White",
         h1: 'Healthy teeth, a confident smile',
         sub: 'Premium, whitening, nighttime and kids toothpaste, plus a soft toothbrush. The right choice for everyone in the family.',
@@ -316,6 +378,14 @@ const T = {
           { big: '45°', title: 'The right angle', text: 'Tilt the brush 45° toward the gums and use gentle circles.' },
           { big: '3 mo', title: 'Replace your brush', text: 'Switch to a new brush every 3 months.' }
         ],
+        faqTitle: 'Common questions',
+        faq: [
+          { q: 'How do I order?', a: 'Open a product, choose how many you want and add it to your cart. Then fill in your name, phone and address and press "Order". The first time, you sign up with your email. We call you to confirm.' },
+          { q: 'Where can I see my orders?', a: 'Log in and open "My orders" in the menu. Every order is there with its status.' },
+          { q: 'Which toothpaste has no fluoride?', a: 'The Nighttime toothpaste is fluoride-free.' },
+          { q: 'From what age can children use the kids toothpaste?', a: 'It is made for children aged 6 and up.' },
+          { q: 'How do I change or cancel an order?', a: 'Call 8018 0282, Monday to Friday, 10:00 to 18:00.' }
+        ],
         contactTitle: 'Orders & questions', contactSub: 'Choose your products and place your order. For questions, give us a call.',
         addr: 'Pro One office, room 1503, 11th khoroo, Sukhbaatar district, Ulaanbaatar', hours: 'Monday–Friday 10:00–18:00',
         phoneLabel: 'Phone', addrLabel: 'Address', hoursLabel: 'Hours', city: 'Ulaanbaatar',
@@ -323,7 +393,7 @@ const T = {
         cart: 'Cart', cartTitle: 'Your cart', cartEmpty: 'Your cart is empty.', cartBrowse: 'Choose products', total: 'Total', totalNote: 'Delivery not included.',
         qty: 'Quantity', less: 'Decrease', more: 'Increase', remove: 'Remove', close: 'Close', pcs: 'pcs',
         add: 'Add to cart', added: 'Added to cart', goCart: 'Go to cart', keep: 'Keep browsing',
-        errCart: 'Choose a product first.', errName: 'Enter your name.', errPhone: 'Enter your 8-digit phone number.',
+        errCart: 'Choose a product first.', errName: 'Enter your name.', errPhone: 'Enter your 8-digit phone number.', errAddr: 'Enter your delivery address.',
         readyTitle: 'Your order is ready. Now send it to us.', readyText: 'It has not been sent yet. Text it to us, or call 8018 0282 to confirm.',
         bySms: 'Send by text message', copy: 'Copy order', copied: 'Copied', byCall: 'Call 8018 0282', edit: 'Edit order', orderHead: "DENTISTE' order",
         rights: 'All rights reserved.'
@@ -341,15 +411,14 @@ function fill(tpl,alias,item,t){
 function render(next){
   lang=next; const t=T[lang]; document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]??''});
-  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i],no:i+1,price:money(PRODUCTS[i].price)})),tips:t.tips,stats:t.stats};
+  const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i],no:i+1,price:money(PRODUCTS[i].price)})),tips:t.tips,stats:t.stats,faq:t.faq};
   document.querySelectorAll('[data-loop]').forEach(box=>{
     const tp=document.getElementById('tpl-'+box.dataset.loop);
     box.innerHTML=data[box.dataset.loop].map(it=>fill(tp.innerHTML,tp.dataset.alias,it,t)).join('');
   });
   const on=lang==='mn', mn=document.getElementById('btn-mn'), en=document.getElementById('btn-en');
-  mn.style.background=on?'#0D6B3E':'transparent'; mn.style.color=on?'#FFFFFF':'#10291D'; mn.setAttribute('aria-pressed',on);
-  en.style.background=on?'transparent':'#0D6B3E'; en.style.color=on?'#10291D':'#FFFFFF'; en.setAttribute('aria-pressed',!on);
-  $('form-err').hidden=true; renderCart(); renderProduct(); renderOrder(); if(window.shop?.onRender) shop.onRender();
+  mn.setAttribute('aria-pressed',on); en.setAttribute('aria-pressed',!on);
+  $('form-err').hidden=true; $('menu-btn').setAttribute('aria-label',t.menu); renderCart(); renderProduct(); renderOrder(); if(window.shop?.onRender) shop.onRender();
 }
 document.getElementById('btn-mn').onclick=()=>render('mn');
 document.getElementById('btn-en').onclick=()=>render('en');
@@ -453,6 +522,7 @@ $('form').onsubmit=e=>{
   if(!items().length) return fail('errCart');
   if(!$('f-name').value.trim()) return fail('errName',$('f-name'));
   if(!/^(976)?\d{8}$/.test($('f-phone').value.replace(/\D/g,''))) return fail('errPhone',$('f-phone'));
+  if(!$('f-addr').value.trim()) return fail('errAddr',$('f-addr'));
   $('form-err').hidden=true;
   if(!shop.submit) return bySms();
   const v=id=>$(id).value.trim();
@@ -470,6 +540,13 @@ $('copy-btn').onclick=async()=>{
   catch(e){ getSelection().selectAllChildren($('order-text')); if(!document.execCommand('copy')) return; }
   label.textContent=T[lang].copied; setTimeout(()=>{label.textContent=T[lang].copy},2000);
 };
+
+// Phone menu
+const setMenu=on=>{ $('menu').classList.toggle('open',on); $('menu-btn').setAttribute('aria-expanded',on); };
+$('menu-btn').onclick=()=>setMenu(!$('menu').classList.contains('open'));
+$('menu').addEventListener('click',e=>{ if(e.target.closest('a,#account-btn')) setMenu(false); });
+document.addEventListener('click',e=>{ if(!e.target.closest('#bar')) setMenu(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') setMenu(false); });
 
 loadCart();
 render('mn');
