@@ -6,10 +6,10 @@
 <title>DENTISTE' Mongolia</title>
 <meta name="description" content="DENTISTE' Mongolia — Тайландын алдарт шүдний оо, сойз.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://yesuicoding.github.io/Dentiste/">
+<meta property="og:url" content="https://dentiste.mn/">
 <meta property="og:title" content="DENTISTE' Mongolia">
 <meta property="og:description" content="Тайландын алдарт шүдний оо, сойз. Онлайнаар захиалаарай.">
-<meta property="og:image" content="https://yesuicoding.github.io/Dentiste/images/share.jpg">
+<meta property="og:image" content="https://dentiste.mn/images/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -65,6 +65,11 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 .main-btn:disabled{opacity:.6;cursor:default}
 #account-btn{min-height:44px;border:1px solid #BCD5C4;border-radius:999px;background:#fff;color:#10291D;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer}
 html{scroll-padding-top:80px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0}
+.social a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #BCD5C4;border-radius:999px;background:#fff;color:#0A5A34;font-weight:600;font-size:15px;text-decoration:none}
+.foot{align-items:center;gap:20px;margin:0}
+.foot a{border:0;padding:0;background:none;color:#D5E5DA;font-weight:500;font-size:14px;text-decoration:underline}
+.foot a:hover{color:#fff}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 #bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #DDE9E1}
 .bar{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px}
@@ -206,6 +211,8 @@ html{scroll-padding-top:80px}
 <p style="margin: 8px 0 0; font-size: 16px"><strong><span data-t="phoneLabel"></span>:</strong> <a href="tel:80180282" style="color: #0A5A34">8018 0282</a></p>
 <p style="margin: 0; font-size: 16px"><strong><span data-t="addrLabel"></span>:</strong> <span data-t="addr"></span></p>
 <p style="margin: 0; font-size: 16px"><strong><span data-t="hoursLabel"></span>:</strong> <span data-t="hours"></span></p>
+<p class="social"><a href="https://www.facebook.com/people/Dentiste-Mongolia/61589551481989/" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.instagram.com/dentiste_mongolia" target="_blank" rel="noopener">Instagram</a></p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
 <div id="sent" hidden>
@@ -240,7 +247,8 @@ html{scroll-padding-top:80px}
 <footer style="background: #10291D; color: #D5E5DA">
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
 <span style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><img src="images/logo-white.png" alt="DENTISTE' Plus White" style="height: 32px; width: auto">© 2026 DENTISTE’ Mongolia. <span data-t="rights"></span></span>
-<span><span data-t="city"></span></span>
+<span class="social foot"><a href="https://www.facebook.com/people/Dentiste-Mongolia/61589551481989/" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.instagram.com/dentiste_mongolia" target="_blank" rel="noopener">Instagram</a><span data-t="city"></span></span>
 </div>
 </footer>
 
@@ -339,7 +347,7 @@ const T = {
         addr: 'УБ хот, СБД, 11-р хороо, Про ван оффис, 1503 тоот', hours: 'Даваа–Баасан 10:00–18:00',
         phoneLabel: 'Утас', addrLabel: 'Хаяг', hoursLabel: 'Ажлын цаг', city: 'Улаанбаатар',
         fName: 'Нэр', fPhone: 'Утасны дугаар', fAddr: 'Хүргэлтийн хаяг', fMsg: 'Нэмэлт тайлбар (сойзны өнгө гэх мэт)', fSend: 'Захиалга бэлдэх',
-        cart: 'Сагс', cartTitle: 'Таны сагс', cartEmpty: 'Сагс хоосон байна.', cartBrowse: 'Бүтээгдэхүүн сонгох', total: 'Нийт', totalNote: 'Хүргэлтийн төлбөр ороогүй.',
+        cart: 'Сагс', cartTitle: 'Таны сагс', cartEmpty: 'Сагс хоосон байна.', cartBrowse: 'Бүтээгдэхүүн сонгох', total: 'Нийт', totalNote: 'Хүргэлт үнэгүй.',
         qty: 'Тоо ширхэг', less: 'Хасах', more: 'Нэмэх', remove: 'Устгах', close: 'Хаах', pcs: 'ш',
         add: 'Сагсанд нэмэх', added: 'Сагсанд нэмэгдлээ', goCart: 'Сагс руу очих', keep: 'Үргэлжлүүлэн үзэх',
         errCart: 'Эхлээд бүтээгдэхүүнээ сонгоно уу.', errName: 'Нэрээ бичнэ үү.', errPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.', errAddr: 'Хүргэлтийн хаягаа бичнэ үү.',
@@ -390,7 +398,7 @@ const T = {
         addr: 'Pro One office, room 1503, 11th khoroo, Sukhbaatar district, Ulaanbaatar', hours: 'Monday–Friday 10:00–18:00',
         phoneLabel: 'Phone', addrLabel: 'Address', hoursLabel: 'Hours', city: 'Ulaanbaatar',
         fName: 'Name', fPhone: 'Phone number', fAddr: 'Delivery address', fMsg: 'Notes (brush colour, for example)', fSend: 'Prepare order',
-        cart: 'Cart', cartTitle: 'Your cart', cartEmpty: 'Your cart is empty.', cartBrowse: 'Choose products', total: 'Total', totalNote: 'Delivery not included.',
+        cart: 'Cart', cartTitle: 'Your cart', cartEmpty: 'Your cart is empty.', cartBrowse: 'Choose products', total: 'Total', totalNote: 'Free delivery.',
         qty: 'Quantity', less: 'Decrease', more: 'Increase', remove: 'Remove', close: 'Close', pcs: 'pcs',
         add: 'Add to cart', added: 'Added to cart', goCart: 'Go to cart', keep: 'Keep browsing',
         errCart: 'Choose a product first.', errName: 'Enter your name.', errPhone: 'Enter your 8-digit phone number.', errAddr: 'Enter your delivery address.',
