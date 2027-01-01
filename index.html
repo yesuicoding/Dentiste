@@ -28,7 +28,7 @@ html{scroll-padding-top:88px}
 
 /* shared layout */
 .wrap{max-width:1320px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,4vw,48px);box-sizing:border-box}
-.mint{background:#E6F1EC}
+.mint{border-top:1px solid #DCE8E3;border-bottom:1px solid #DCE8E3}
 h1,h2,h3{font-weight:400;color:#007864;text-wrap:balance}
 h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:uppercase}
 .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:40px}
@@ -41,6 +41,7 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:upper
 .three>div:last-child{padding-right:0}
 .three h3{margin:12px 0 8px;font-size:20px;line-height:1.3}
 .three p{margin:0;color:#46544F}
+.two>div>.lead-in{font-size:18px;line-height:1.7}
 .two+.three{margin-top:56px}
 .big{display:block;font-size:clamp(40px,5vw,60px);line-height:1.1;color:#007864}
 
@@ -52,12 +53,10 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:upper
 .main-btn:hover{background:#006654;color:#fff}
 .main-btn:disabled{opacity:.6;cursor:default}
 .alt-btn{background:#fff;color:#007864}
-.alt-btn:hover{background:#E6F1EC;color:#006654}
+.alt-btn:hover{background:#F3F5F4;color:#006654}
 .link-btn{border:0;background:none;padding:10px 0;font-size:14px;color:#46544F;text-decoration:underline;cursor:pointer}
 
 /* top of the page */
-.strip{margin:0;padding:8px 20px;background:#007864;color:#fff;font-size:14px;line-height:1.4;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
-.strip a{color:#fff;text-decoration:none}
 #bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #DCE8E3}
 .bar{max-width:1320px;margin:0 auto;padding:14px clamp(20px,4vw,48px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
 .logo img{display:block;height:42px;width:auto}
@@ -77,7 +76,7 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:upper
 #menu-btn{display:none;width:44px;height:44px;padding:0;border:0;background:none;color:#16211E;cursor:pointer;align-items:center;justify-content:center}
 
 .hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);max-width:1440px;margin:0 auto}
-#top{background:#E6F1EC}
+#top{border-bottom:1px solid #DCE8E3}
 .hero>img{display:block;width:100%;height:clamp(480px,calc(100vh - 110px),760px);object-fit:cover;object-position:top}
 .hero-text{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:48px clamp(24px,4vw,64px)}
 .hero-text p{margin:0}
@@ -127,7 +126,7 @@ footer h3{margin:0 0 12px;font-size:17px;color:#fff;text-transform:uppercase}
 footer a,footer a:hover{color:#fff}
 .cols-foot>div>a,.cols-foot [data-loop] a{display:block;padding:6px 0;text-decoration:none}
 footer a:hover{text-decoration:underline}
-footer a:focus-visible,.strip a:focus-visible{outline-color:#fff}
+footer a:focus-visible{outline-color:#fff}
 .cols-foot p{margin:0;padding:6px 0;max-width:32ch}
 .cols-foot img{display:block;height:44px;width:auto}
 footer .social{margin-top:12px}
@@ -151,7 +150,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 #cart-pcs{color:#46544F;font-size:18px}
 #fields{display:flex;flex-direction:column;gap:16px}
 #fields h2{margin-bottom:4px}#back-btn{align-self:flex-start}
-#pay{position:sticky;top:104px;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vw,32px);background:#E6F1EC}
+#pay{position:sticky;top:104px;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vw,32px);border:1px solid #B5CFC6}
 #pay h3{margin:0;font-size:20px}
 #sums p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:6px 0}
 #sums .all{margin-top:12px;padding-top:18px;border-top:1px solid #B5CFC6;font-size:21px;font-weight:600}
@@ -169,7 +168,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 #account p,#done p{margin:0;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
 #done{display:flex;flex-direction:column;gap:14px}
 .google{gap:12px;background:#fff;color:#16211E;border-color:#B5CFC6}
-.google:hover{background:#E6F1EC;color:#16211E}
+.google:hover{background:#F3F5F4;color:#16211E}
 .or{display:flex;align-items:center;gap:14px;color:#46544F;font-size:14px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:#DCE8E3}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #B5CFC6}
@@ -179,7 +178,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .fld input{padding:14px;border:1px solid #B5CFC6;border-radius:0;font-size:16px}
 .past{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid #DCE8E3}
 .past>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tag{font-size:13px;font-weight:600;color:#006654;background:#E6F1EC;padding:4px 10px}
+.tag{font-size:13px;font-weight:600;color:#006654;background:#F3F5F4;padding:4px 10px}
 
 @media (max-width:1279px){
 .bar{grid-template-columns:auto 1fr;gap:12px}
@@ -225,7 +224,6 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <body>
 <div>
 
-<p class="strip"><a href="tel:80180282">8018 0282</a><span data-t="hours"></span></p>
 <header id="bar">
 <nav class="bar">
 <div class="menu" id="menu">
@@ -268,11 +266,9 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <section id="about" class="mint">
 <div class="wrap">
 <div class="two">
-<h2><span data-t="aboutHead"></span></h2>
+<h2><span data-t="navAbout"></span></h2>
 <div>
-<p><span data-t="about1"></span></p>
-<p><span data-t="about2"></span></p>
-<p><span data-t="w2"></span></p>
+<p class="lead-in" data-html="about"></p>
 </div>
 </div>
 <div class="three" data-loop="stats"></div>
@@ -332,7 +328,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h3 id="sent-title" tabindex="-1" style="margin: 0; font-family: inherit; font-weight: 500; font-size: 22px; outline: 0"><span data-t="readyTitle"></span></h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #46544F"><span data-t="readyText"></span></p>
-<pre id="order-text" style="margin: 0; padding: 16px; border-radius: 0; background: #E6F1EC; font: 15px/1.55 'IBM Plex Sans', sans-serif; white-space: pre-wrap; overflow-wrap: anywhere"></pre>
+<pre id="order-text" style="margin: 0; padding: 16px; border-radius: 0; background: #F3F5F4; font: 15px/1.55 'IBM Plex Sans', sans-serif; white-space: pre-wrap; overflow-wrap: anywhere"></pre>
 <a class="main-btn" id="sms-link" href="sms:80180282"><span data-t="bySms"></span></a>
 <button class="main-btn alt-btn" type="button" id="copy-btn"><span data-t="copy"></span></button>
 <a class="main-btn alt-btn" href="tel:80180282"><span data-t="byCall"></span></a>
@@ -395,10 +391,9 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <script>
 const T = {
       mn: {
-        w1: 'Дэлхийд танигдсан Тайландын алдарт DENTISTE’ брэндийн ертөнцөд тавтай морил!', w2: 'Байгалийн гаралтай орц найрлагыг эрхэмлэж, инээмсэглэл бүрд өөртөө итгэх итгэл бэлэглэх бидний аяллын нэг хэсэг болж буй танд баярлалаа.', w3: 'Байгалийн хүчээр гэрэлтсэн эрүүл инээмсэглэл, өөртөө итгэх итгэлийг хамтдаа түгээцгээе.',
-        navAbout: 'Бидний тухай', aboutHead: 'Байгалийн ургамлын хандыг эрхэмлэсэн Тайландын брэнд', footInfo: 'Мэдээлэл',
-        about1: 'DENTISTE’ бол Тайландын амны хөндийн арчилгааны дээд зэрэглэлийн брэнд. 20 гаруй жилийн өмнө Plus White нэрээр эхэлсэн бөгөөд Siam Health Group үйлдвэрлэдэг. Байгалийн гаралтай ургамлын хандыг эрхэмлэдэг гэдгээрээ онцлог.',
-        about2: 'DENTISTE’ MONGOLIA баг энэ брэндийг Монголд авчирч, бүх насныханд зориулсан шүдний оо, сойзыг монгол хэрэглэгчдэд хүргэж байна.',
+        w1: 'Дэлхийд танигдсан Тайландын алдарт DENTISTE’ брэндийн ертөнцөд тавтай морил!',
+        navAbout: 'Бидний тухай', footInfo: 'Мэдээлэл',
+        about: 'Манай компани нь Тайланд Улсын <strong>Siam Health Group</strong>-ийн <strong>DENTISTE’</strong> брэндийн шүдний оо, сойзыг Монгол Улсад албан ёсны эрхтэйгээр импортлон, түгээн борлуулж байна. 20 гаруй жилийн түүхтэй, байгалийн гаралтай ургамлын ханд агуулсан уг амны хөндийн арчилгааны бүтээгдэхүүнийг <strong>DENTISTE’ MONGOLIA</strong> баг бүх насны хэрэглэгчдэд хүргэж байна.',
         stats: [ { big: '№1', label: 'Тайландын премиум шүдний оо' }, { big: '27', label: 'оронд худалдаалагддаг' }, { big: '20+', label: 'жилийн түүхтэй' } ],
         navProducts: 'Бүтээгдэхүүн', navWhy: 'Давуу тал', navTips: 'Зөвлөгөө', navFaq: 'Асуулт хариулт', menu: 'Цэс', navContact: 'Холбоо барих', order: 'Захиалах',
         eyebrow: "Dentiste' Plus White",
@@ -446,10 +441,9 @@ const T = {
         rights: 'Бүх эрх хуулиар хамгаалагдсан.'
       },
       en: {
-        w1: 'Welcome to the world of DENTISTE’, the famous Thai brand known around the world!', w2: 'We value natural ingredients and want to give every smile confidence. Thank you for being part of our journey.', w3: 'Let’s share healthy smiles that shine with the power of nature, and the confidence that comes with them.',
-        navAbout: 'About us', aboutHead: 'A Thai brand devoted to natural herbal extracts', footInfo: 'Information',
-        about1: 'DENTISTE’ is a premium oral care brand from Thailand. It started more than 20 years ago as Plus White and is made by Siam Health Group. It is known for its focus on natural herbal extracts.',
-        about2: 'The DENTISTE’ MONGOLIA team brings the brand to Mongolia, offering toothpaste and toothbrushes for every age.',
+        w1: 'Welcome to the world of DENTISTE’, the famous Thai brand known around the world!',
+        navAbout: 'About us', footInfo: 'Information',
+        about: 'Our company is authorised to import and distribute <strong>DENTISTE’</strong> toothpaste and toothbrushes, made by <strong>Siam Health Group</strong> of Thailand, in Mongolia. With more than 20 years of history and natural herbal extracts, these oral care products are brought to customers of all ages by the <strong>DENTISTE’ MONGOLIA</strong> team.',
         stats: [ { big: 'No.1', label: 'premium toothpaste in Thailand' }, { big: '27', label: 'countries where it is sold' }, { big: '20+', label: 'years of history' } ],
         navProducts: 'Products', navWhy: 'Why us', navTips: 'Tips', navFaq: 'Questions', menu: 'Menu', navContact: 'Contact', order: 'Order',
         eyebrow: "Dentiste' Plus White",
@@ -510,6 +504,7 @@ function fill(tpl,alias,item,t){
 function render(next){
   lang=next; const t=T[lang]; document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]??''});
+  document.querySelectorAll('[data-html]').forEach(el=>{el.innerHTML=t[el.dataset.html]});
   const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i],no:i+1,price:money(PRODUCTS[i].price)})),tips:t.tips,stats:t.stats,faq:t.faq};
   data.links=data.products;
   document.querySelectorAll('[data-loop]').forEach(box=>{
