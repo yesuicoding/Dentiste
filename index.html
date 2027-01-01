@@ -165,7 +165,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .slides img{flex:none;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;scroll-snap-align:center;background:#fff}
 .arrow{flex:none;width:44px;height:44px;border:1px solid #DCE8E3;border-radius:50%;background:#fff;color:#16211E;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .arrow:hover{border-color:#007864;color:#007864}
-.turn{margin-left:auto;display:flex;gap:8px}
+.many{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:0 12px;align-items:center}.many .slides{grid-area:1/2}.many .prev{grid-area:1/1}.many .next{grid-area:1/3}.many .thumbs{grid-area:2/2}
 .thumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
 .thumbs [data-pic]{width:72px;height:72px;padding:0;border:1px solid #DCE8E3;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer}
 .thumbs [data-pic][aria-current=true]{border:2px solid #007864}
@@ -263,7 +263,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .line .name,.line .sum{font-size:17px}.also{grid-template-columns:72px 1fr auto;gap:12px}.also .line-btn{padding:8px 14px;font-size:15px}
 .google{padding:12px}
 .line{grid-template-columns:96px 1fr auto;gap:8px 14px;padding:20px 0}
-.page{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}.slides img{aspect-ratio:4/3}.turn{display:none}
+.page{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}.slides img{aspect-ratio:4/3}.many{display:block}.arrow{position:absolute;top:calc((100vw - 40px)*.375 - 19px);width:38px;height:38px}.arrow.prev{left:-14px}.arrow.next{right:-14px}
 .like{padding-top:32px}.like>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.like a{font-size:16px}
 #buy{grid-column:1;grid-row:auto;position:static;padding:18px}#buy h2{font-size:23px}
 }
@@ -608,8 +608,8 @@ function renderProduct(){
   const t=T[lang], p=t.prods[open], all=photos(open), list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   box.innerHTML=`<div class="top"><button type="button" class="back" data-close><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"></path></svg><span>${t.keep}</span></button><a href="#top" class="logo"><img src="images/logo-teal.png" alt="DENTISTE' Plus White"></a><a href="#cart" class="to-cart"></a></div>
 <div class="page">
-<div class="gallery"><div class="slides" tabindex="0" role="group" aria-label="${t.pics}">${all.map(s=>`<img src="${s}" alt="${esc(p.name)}">`).join('')}</div>
-${all.length>1?`<div class="thumbs">${all.map((s,i)=>`<button type="button" data-pic="${i}" aria-label="${t.pics} ${i+1}"${i?'':' aria-current="true"'}><img src="${s}" alt=""></button>`).join('')}<div class="turn"><button type="button" class="arrow prev" data-turn="-1" aria-label="${t.prev}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="arrow next" data-turn="1" aria-label="${t.nextPic}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>`:''}</div>
+<div class="gallery${all.length>1?' many':''}"><div class="slides" tabindex="0" role="group" aria-label="${t.pics}">${all.map(s=>`<img src="${s}" alt="${esc(p.name)}">`).join('')}</div>
+${all.length>1?`<button type="button" class="arrow prev" data-turn="-1" aria-label="${t.prev}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="arrow next" data-turn="1" aria-label="${t.nextPic}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button><div class="thumbs">${all.map((s,i)=>`<button type="button" data-pic="${i}" aria-label="${t.pics} ${i+1}"${i?'':' aria-current="true"'}><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
 <div id="buy"></div>
 <div class="about-it"><h3>${t.hFeat}</h3><p>${esc(p.more.text)}</p><h3>${t.hPlus}</h3>${list(p.more.plus)}<h3>${t.hUse}</h3>${list(p.more.use)}${p.more.note?`<p class="note">${esc(p.more.note)}</p>`:''}</div>
 </div>
