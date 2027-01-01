@@ -35,7 +35,7 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:upper
 .head p{margin:0;color:#46544F}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}
 .two>div>p{margin:0 0 16px;max-width:65ch}
-.two>div>.lead-in{font-size:18px;line-height:1.7}
+.two>div>.lead-in{max-width:65ch;font-size:18px;line-height:1.7}.lead-in p{margin:0 0 16px}
 .big{display:block;font-size:clamp(40px,5vw,60px);line-height:1.1;color:#007864}
 
 /* buttons */
@@ -337,7 +337,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <div class="two">
 <h2><span data-t="navAbout"></span></h2>
 <div>
-<p class="lead-in" data-html="about"></p>
+<div class="lead-in" data-html="about"></div>
 <div class="nums" data-loop="stats"></div>
 </div>
 </div>
@@ -445,7 +445,7 @@ const T = {
       mn: {
         w1: 'Тайландын алдарт DENTISTE’ шүдний оо, сойз албан ёсоор Монголд.',
         navAbout: 'Бидний тухай', footInfo: 'Мэдээлэл', navTips: 'Зөвлөгөө', paste: 'Шүдний оо', brush: 'Шүдний сойз',
-        about: 'Манай компани нь Тайланд Улсын <strong>Siam Health Group</strong>-ийн <strong>DENTISTE’</strong> брэндийн шүдний оо, сойзыг Монгол Улсад албан ёсны эрхтэйгээр импортлон, түгээн борлуулж байна. 20 гаруй жилийн түүхтэй, байгалийн гаралтай ургамлын ханд агуулсан уг амны хөндийн арчилгааны бүтээгдэхүүнийг <strong>DENTISTE’ MONGOLIA</strong> баг бүх насны хэрэглэгчдэд хүргэж байна.',
+        about: '<p>Манай компани Тайландын <strong>SIAM HEALTH GROUP</strong>-ийн <strong>DENTISTE’</strong> брэндийн ам арчилгааны бүтээгдэхүүнийг Монгол Улсад албан ёсны эрхтэйгээр импортолж, борлуулдаг.</p><p><strong>DENTISTE’</strong> нь 20 гаруй жилийн түүхтэй брэнд бөгөөд бүтээгдэхүүн нь байгалийн гаралтай ургамлын ханд агуулдаг.</p><p><strong>DENTISTE’ MONGOLIA</strong> баг эдгээр бүтээгдэхүүнийг бүх насны хэрэглэгчдэд хүргэж байна.</p>',
         stats: [ { big: '№1', label: 'Тайландын премиум шүдний оо' }, { big: '27', label: 'оронд худалдаалагддаг' } ],
         navProducts: 'Бүтээгдэхүүн', navFaq: 'Асуулт хариулт', menu: 'Цэс', navContact: 'Холбоо барих', order: 'Захиалах',
         eyebrow: "Dentiste' Plus White",
@@ -487,7 +487,7 @@ const T = {
       en: {
         w1: 'Thailand’s famous DENTISTE’ toothpaste and toothbrushes, officially in Mongolia.',
         navAbout: 'About us', footInfo: 'Information', navTips: 'Tips', paste: 'Toothpaste', brush: 'Toothbrush',
-        about: 'Our company is authorised to import and distribute <strong>DENTISTE’</strong> toothpaste and toothbrushes, made by <strong>Siam Health Group</strong> of Thailand, in Mongolia. With more than 20 years of history and natural herbal extracts, these oral care products are brought to customers of all ages by the <strong>DENTISTE’ MONGOLIA</strong> team.',
+        about: '<p>Our company is officially authorised to import and sell oral care products of the <strong>DENTISTE’</strong> brand by <strong>SIAM HEALTH GROUP</strong> of Thailand in Mongolia.</p><p><strong>DENTISTE’</strong> is a brand with more than 20 years of history, and its products contain natural herbal extracts.</p><p>The <strong>DENTISTE’ MONGOLIA</strong> team brings these products to customers of all ages.</p>',
         stats: [ { big: 'No.1', label: 'premium toothpaste in Thailand' }, { big: '27', label: 'countries where it is sold' } ],
         navProducts: 'Products', navFaq: 'Questions', menu: 'Menu', navContact: 'Contact', order: 'Order',
         eyebrow: "Dentiste' Plus White",
