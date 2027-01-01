@@ -2,6 +2,7 @@
 // until firebase-config.js is filled in.
 import { firebaseConfig } from './firebase-config.js';
 
+// If this fails, the cart still works and the order goes by text message
 if (firebaseConfig) start();
 
 async function start() {
@@ -15,7 +16,7 @@ async function start() {
   const S = {
     mn: {
       login: 'Нэвтрэх', register: 'Бүртгүүлэх', account: 'Миний захиалга', logout: 'Гарах', close: 'Хаах',
-      why: 'Захиалга өгөхийн тулд нэвтэрнэ үү. Бүртгэлгүй бол шинээр бүртгүүлээрэй.',
+      why: 'Захиалга өгөхийн тулд нэвтэрнэ үү. Анх удаа бол бүртгүүлээрэй.', google: 'Google-ээр үргэлжлүүлэх', or: 'эсвэл имэйлээр',
       name: 'Нэр', phone: 'Утасны дугаар', email: 'Имэйл', pass: 'Нууц үг', passNew: 'Нууц үг (6-аас дээш тэмдэгт)',
       forgot: 'Нууц үгээ мартсан', resetSent: 'Нууц үг сэргээх холбоосыг имэйл рүү тань илгээлээ. Спам хавтсаа бас шалгаарай.',
       needEmail: 'Эхлээд имэйлээ бичнэ үү.', needName: 'Нэрээ бичнэ үү.', needPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.',
@@ -23,12 +24,12 @@ async function start() {
       sending: 'Илгээж байна…', done: 'Захиалга хүлээн авлаа', doneText: 'Бид удахгүй тантай утсаар холбогдож баталгаажуулна.', no: 'Захиалгын дугаар', mine: 'Миний захиалгыг харах',
       fail: 'Захиалга илгээгдсэнгүй. Дахин оролдох эсвэл мессежээр илгээнэ үү.', viaSms: 'Мессежээр илгээх',
       status: { new: 'Шинэ', confirmed: 'Баталгаажсан', delivered: 'Хүргэгдсэн', cancelled: 'Цуцлагдсан' },
-      err: { 'auth/invalid-credential': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/wrong-password': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/user-not-found': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/email-already-in-use': 'Энэ имэйл бүртгэлтэй байна. "Нэвтрэх" хэсгээр орно уу.', 'auth/weak-password': 'Нууц үг хамгийн багадаа 6 тэмдэгт байна.', 'auth/invalid-email': 'Имэйл хаяг буруу байна.', 'auth/missing-password': 'Нууц үгээ бичнэ үү.', 'auth/missing-email': 'Имэйлээ бичнэ үү.', 'auth/too-many-requests': 'Хэт олон удаа оролдлоо. Түр хүлээгээд дахин оролдоно уу.', 'auth/network-request-failed': 'Интернэт холболтоо шалгана уу.' },
+      err: { 'auth/invalid-credential': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/wrong-password': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/user-not-found': 'Имэйл эсвэл нууц үг буруу байна.', 'auth/email-already-in-use': 'Энэ имэйл бүртгэлтэй байна. "Нэвтрэх" хэсгээр орно уу.', 'auth/weak-password': 'Нууц үг хамгийн багадаа 6 тэмдэгт байна.', 'auth/invalid-email': 'Имэйл хаяг буруу байна.', 'auth/missing-password': 'Нууц үгээ бичнэ үү.', 'auth/missing-email': 'Имэйлээ бичнэ үү.', 'auth/too-many-requests': 'Хэт олон удаа оролдлоо. Түр хүлээгээд дахин оролдоно уу.', 'auth/network-request-failed': 'Интернэт холболтоо шалгана уу.', 'auth/popup-blocked': 'Хөтөч Google-ийн цонхыг хаасан байна. Цонх нээхийг зөвшөөрөх эсвэл имэйлээр нэвтэрнэ үү.' },
       other: 'Алдаа гарлаа. Дахин оролдоно уу.'
     },
     en: {
       login: 'Log in', register: 'Sign up', account: 'My orders', logout: 'Log out', close: 'Close',
-      why: 'Log in to place your order, or sign up if you are new.',
+      why: 'Log in to place your order. New here? Sign up.', google: 'Continue with Google', or: 'or with email',
       name: 'Name', phone: 'Phone number', email: 'Email', pass: 'Password', passNew: 'Password (6 characters or more)',
       forgot: 'Forgot password', resetSent: 'We emailed you a link to reset your password. Check your spam folder too.',
       needEmail: 'Enter your email first.', needName: 'Enter your name.', needPhone: 'Enter your 8-digit phone number.',
@@ -36,7 +37,7 @@ async function start() {
       sending: 'Sending…', done: 'Order received', doneText: 'We will call you soon to confirm.', no: 'Order number', mine: 'See my orders',
       fail: 'The order was not sent. Try again, or send it by text message.', viaSms: 'Send by text message',
       status: { new: 'New', confirmed: 'Confirmed', delivered: 'Delivered', cancelled: 'Cancelled' },
-      err: { 'auth/invalid-credential': 'Wrong email or password.', 'auth/wrong-password': 'Wrong email or password.', 'auth/user-not-found': 'Wrong email or password.', 'auth/email-already-in-use': 'This email already has an account. Log in instead.', 'auth/weak-password': 'Use at least 6 characters.', 'auth/invalid-email': 'That email address is not valid.', 'auth/missing-password': 'Enter your password.', 'auth/missing-email': 'Enter your email.', 'auth/too-many-requests': 'Too many attempts. Wait a little and try again.', 'auth/network-request-failed': 'Check your internet connection.' },
+      err: { 'auth/invalid-credential': 'Wrong email or password.', 'auth/wrong-password': 'Wrong email or password.', 'auth/user-not-found': 'Wrong email or password.', 'auth/email-already-in-use': 'This email already has an account. Log in instead.', 'auth/weak-password': 'Use at least 6 characters.', 'auth/invalid-email': 'That email address is not valid.', 'auth/missing-password': 'Enter your password.', 'auth/missing-email': 'Enter your email.', 'auth/too-many-requests': 'Too many attempts. Wait a little and try again.', 'auth/network-request-failed': 'Check your internet connection.', 'auth/popup-blocked': 'Your browser blocked the Google window. Allow it, or use your email.' },
       other: 'Something went wrong. Try again.'
     }
   };
@@ -47,7 +48,9 @@ async function start() {
   const okPhone = v => /^(976)?\d{8}$/.test(v.replace(/\D/g, ''));
 
   const box = $('account'), btn = $('account-btn');
-  let user = null, view = 'login', pending = null, orders = null, doneId = '';
+  let user = null, view = 'login', orders = null, doneId = '', atGate = false;
+  // Google refuses to open inside the Facebook and Instagram apps, so those visitors use email
+  const google = !/FBAN|FBAV|Instagram/.test(navigator.userAgent);
 
   function drawButton() { btn.hidden = false; btn.textContent = user ? s().account : s().login; }
   const field = (id, label, type, auto) => `<label class="fld">${label}<input id="${id}" maxlength="${type === 'tel' ? 20 : 100}" type="${type}" autocomplete="${auto}"></label>`;
@@ -62,12 +65,11 @@ async function start() {
       return;
     }
     const reg = view === 'register';
-    box.innerHTML = `<form class="body" novalidate><h2 id="account-title">${reg ? t.register : t.login}</h2>${pending ? `<p>${t.why}</p>` : ''}
+    box.innerHTML = `<form class="body" novalidate><h2 id="account-title">${reg ? t.register : t.login}</h2>${atGate ? `<p>${t.why}</p>` : ''}${google ? `<button type="button" class="main-btn google" data-act="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>${t.google}</button><p class="or">${t.or}</p>` : ''}
 <div class="tabs"><button type="button" data-act="login" aria-pressed="${!reg}">${t.login}</button><button type="button" data-act="register" aria-pressed="${reg}">${t.register}</button></div>
 ${reg ? field('a-name', t.name, 'text', 'name') + field('a-phone', t.phone, 'tel', 'tel') : ''}${field('a-email', t.email, 'email', 'email')}${field('a-pass', reg ? t.passNew : t.pass, 'password', reg ? 'new-password' : 'current-password')}
 <p class="err" id="a-err" role="alert" hidden></p><button class="main-btn" type="submit">${reg ? t.register : t.login}</button>
 ${reg ? '' : `<button type="button" class="link-btn" data-act="forgot">${t.forgot}</button>`}</form>${x}`;
-    if (reg) { $('a-name').value = $('f-name').value; $('a-phone').value = $('f-phone').value; }
   }
   function show(next) { view = next; draw(); if (!box.open) box.showModal(); if (view === 'orders') loadOrders(); }
   function say(message, good) { const e = $('a-err'); e.textContent = message; e.classList.toggle('good', !!good); e.hidden = false; }
@@ -82,13 +84,17 @@ ${reg ? '' : `<button type="button" class="link-btn" data-act="forgot">${t.forgo
     if (box.open && view === 'orders') draw();
   }
 
-  btn.onclick = () => { pending = null; show(user ? 'orders' : 'login'); };
-  box.addEventListener('close', () => { pending = null; });
+  btn.onclick = () => { show(user ? 'orders' : 'login'); };
+  box.addEventListener('close', () => { atGate = false; });
   box.onclick = async e => {
     if (e.target === box) return box.close();
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'close') box.close();
     else if (act === 'login' || act === 'register') { const mail = $('a-email').value; show(act); $('a-email').value = mail; }
+    else if (act === 'google') {
+      try { const cred = await A.signInWithPopup(auth, new A.GoogleAuthProvider()); $('f-name').value ||= cred.user.displayName || ''; await entered(cred.user); }
+      catch (err) { if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(err.code)) sayError(err); }
+    }
     else if (act === 'logout') { await A.signOut(auth); box.close(); }
     else if (act === 'forgot') {
       const mail = $('a-email').value.trim();
@@ -107,31 +113,42 @@ ${reg ? '' : `<button type="button" class="link-btn" data-act="forgot">${t.forgo
       const cred = reg ? await A.createUserWithEmailAndPassword(auth, mail, pass) : await A.signInWithEmailAndPassword(auth, mail, pass);
       user = cred.user;
       if (reg) { $('f-name').value ||= name; $('f-phone').value ||= phone; await saveProfile({ name, phone }); }
-      const order = pending; box.close();
-      if (order) sendOrder(order);
+      await entered(user);
     } catch (err) { sayError(err); send.disabled = false; }
   });
 
+  // After login from the cart, go on to the delivery details
+  async function entered(u) {
+    user = u; drawButton(); await fillForm();
+    const next = atGate; box.close();
+    if (next) shop.setStep(true);
+  }
   // The profile only saves typing next time, so a failure here never blocks an order
   const saveProfile = data => F.setDoc(F.doc(db, 'users', user.uid), data, { merge: true }).catch(() => {});
   A.onAuthStateChanged(auth, async u => {
+    const left = user && !u;
     user = u; drawButton();
-    if (!u) return;
+    // Do not leave one customer's details for the next person on this computer
+    if (left) for (const id of ['f-name', 'f-phone', 'f-addr', 'f-msg']) $(id).value = '';
+    if (left) shop.setStep(false);
+    if (u) fillForm();
+  });
+  async function fillForm() {
     try {
-      const p = (await F.getDoc(F.doc(db, 'users', u.uid))).data();
+      const p = (await F.getDoc(F.doc(db, 'users', user.uid))).data();
       if (p) for (const k of ['name', 'phone', 'address']) { const el = $({ name: 'f-name', phone: 'f-phone', address: 'f-addr' }[k]); if (!el.value && p[k]) el.value = p[k]; }
     } catch (e) {}
-  });
+  }
 
   async function sendOrder(o) {
-    const send = $('send-btn'), label = send.firstElementChild;
-    send.disabled = true; label.textContent = s().sending; $('order-fail').hidden = true;
+    const send = $('send-btn');
+    send.disabled = true; send.textContent = s().sending; $('order-fail').hidden = true;
     try {
       const ref = await F.addDoc(F.collection(db, 'orders'), { ...o, uid: user.uid, email: user.email, status: 'new', createdAt: F.serverTimestamp() });
       saveProfile({ name: o.name, phone: o.phone, address: o.address });
       doneId = shortNo(ref.id); shop.clear(); $('form').hidden = true; $('done').hidden = false; drawDone(); $('done-title').focus();
     } catch (e) { drawFail(); $('order-fail').hidden = false; }
-    send.disabled = false; label.textContent = shop.text('order');
+    send.disabled = false; shop.drawSend();
   }
   function drawDone() {
     const t = s();
@@ -143,8 +160,10 @@ ${reg ? '' : `<button type="button" class="link-btn" data-act="forgot">${t.forgo
     $('sms-instead').onclick = shop.bySms;
   }
 
-  $('send-btn').firstElementChild.dataset.t = 'order';
-  shop.submit = o => { if (user) sendOrder(o); else { pending = o; show('register'); } };
+  shop.needLogin = () => { if (user) return false; atGate = true; show('register'); return true; };
+  shop.submit = o => { if (!shop.needLogin()) sendOrder(o); };
   shop.onRender = () => { drawButton(); if (box.open) draw(); drawFail(); drawDone(); };
+  await auth.authStateReady();
+  user = auth.currentUser;
   shop.redraw();
 }

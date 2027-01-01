@@ -34,6 +34,10 @@ async function start() {
       $('login-err').hidden = false;
     }
   };
+  $('google').onclick = () => A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(err => {
+    if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(err.code)) return;
+    $('login-err').textContent = 'Google-ээр нэвтэрч чадсангүй. Дахин оролдоно уу.'; $('login-err').hidden = false;
+  });
   $('logout').onclick = () => A.signOut(auth);
   $('recheck').onclick = () => enter(auth.currentUser);
   A.onAuthStateChanged(auth, enter);
