@@ -90,18 +90,27 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:upper
 #why svg{color:#007864}
 
 /* products */
-.goods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 20px}
-.card{position:relative;display:flex;flex-direction:column}
+.goods{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:1120px;margin:0 auto}
+#products .head{max-width:1120px;margin-left:auto;margin-right:auto}
+.card{position:relative;box-sizing:border-box;width:calc((100% - 48px)/3);display:flex;flex-direction:column;border:1px solid #DCE8E3;border-radius:16px;overflow:hidden;background:#fff}
 .shot{background:#F5F7F8;border-radius:8px;overflow:hidden}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:1/1.12;object-fit:cover;mix-blend-mode:multiply;transform:scale(1.06);transition:transform .25s}
-.card:hover .shot img{transform:scale(1.11)}
-.card .line-btn{position:relative;z-index:1;gap:10px;width:100%;margin-top:14px;padding:10px 12px}
-.card .line-btn:hover,.card .line-btn.done{background:#007864;border-color:#007864;color:#fff}
-.card .kind{margin:4px 0 0;font-size:15px;color:#46544F}
-.card h3{margin:16px 0 0;font-size:19px;line-height:1.35;color:#16211E}
+.shot img{display:block;width:100%;height:auto;object-fit:cover;mix-blend-mode:multiply}
+.card .shot{background:none;border-radius:0;border-bottom:1px solid #DCE8E3}
+.card .shot img{height:230px;object-fit:contain;transition:transform .25s}
+.card:hover .shot img{transform:scale(1.04)}
+.card-text{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:18px 20px}
+.card .kind{margin:0 0 8px;padding:2px 10px;border-radius:999px;background:#EEF2F4;color:#16211E;font-size:13px;font-weight:500}
+.card h3{margin:0;color:#16211E;font-size:19px;font-weight:600;line-height:1.3}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a::after{content:"";position:absolute;inset:0}
-.card .cost{margin:auto 0 0;padding-top:10px;font-size:21px;font-weight:600}
+.card .official{margin:4px 0 0;font-size:14px;font-weight:600;color:#006654}
+.card .desc{margin:8px 0 0;font-size:15px;line-height:1.5;color:#46544F}
+.card ul{margin:10px 0 14px;padding:0;list-style:none;font-size:15px}
+.card li{position:relative;padding:2px 0 2px 24px}
+.card li::before{content:"";position:absolute;left:4px;top:7px;width:5px;height:10px;border:solid #007864;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.buy{align-self:stretch;margin-top:auto;padding-top:14px;border-top:1px solid #DCE8E3;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card .cost{font-size:21px;font-weight:600;color:#007864}
+.card .main-btn{position:relative;z-index:1;gap:8px;min-height:44px;padding:6px 16px;font-size:16px}
 
 /* questions, contact, cart */
 .faq details{border-top:1px solid #B5CFC6}
@@ -205,7 +214,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(20px,4vw,48px) 20px;background:#fff;border-bottom:1px solid #DCE8E3;max-height:calc(100dvh - 72px);overflow:auto}
 .menu.open{display:flex}
 .menu>a{padding:14px 0;border-bottom:1px solid #DCE8E3}
-.goods{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{width:calc((100% - 24px)/2)}
 }
 @media (max-width:760px){
 .logo img{height:34px}
@@ -217,10 +226,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .two{grid-template-columns:minmax(0,1fr)}
 .three{grid-template-columns:1fr}
 .three>div,.three>div:first-child,.three>div:last-child{border-left:0;border-top:1px solid #B5CFC6;padding:24px 0}
-.goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
-.card h3{font-size:17px}.card .cost{font-size:19px}
-.card:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:center}
-.card:last-child .shot{grid-row:1/5}.card:last-child>:not(.shot){grid-column:2}.card:last-child h3{margin:0;align-self:end}.card:last-child .kind{align-self:start}
+.goods{gap:16px}.card{width:100%}.card .shot img{height:200px}.card-text{padding:16px}
 .cols-foot{grid-template-columns:1fr;gap:32px}
 #form{grid-template-columns:minmax(0,1fr);gap:20px}
 #form>div,#bag{display:contents}
@@ -282,7 +288,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 
 <section id="products">
 <div class="wrap">
-<div class="head"><h2><span data-t="prodTitle"></span></h2></div>
+<div class="head"><h2><span data-t="prodTitle"></span></h2><p><span data-t="prodSub"></span></p></div>
 <div class="goods" data-loop="products"></div>
 </div>
 </section>
@@ -377,10 +383,16 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <template id="tpl-products" data-alias="p">
 <article class="card">
 <div class="shot"><img src="{{p.img}}" alt="" loading="lazy" width="900" height="900"></div>
-<h3><a href="#product-{{p.no}}">{{p.name}}</a></h3>
+<div class="card-text">
 <p class="kind">{{p.tag}}</p>
-<p class="cost">{{p.price}}</p>
-<button type="button" class="line-btn" data-quick="{{p.no}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 12h11L21.5 6.5H5.8"></path><circle cx="9" cy="19.2" r="1.7"></circle><circle cx="17" cy="19.2" r="1.7"></circle></svg><span>{{t.bagIt}}</span><span class="sr">: {{p.name}}</span></button>
+<h3><a href="#product-{{p.no}}">{{p.name}}</a></h3>
+<p class="official">{{p.official}}</p>
+<p class="desc">{{p.desc}}</p>
+<ul>@@FEATS@@<li>{{f}}</li>@@ENDFEATS@@</ul>
+<div class="buy"><span class="cost">{{p.price}}</span>
+<button type="button" class="main-btn" data-quick="{{p.no}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 12h11L21.5 6.5H5.8"></path><circle cx="9" cy="19.2" r="1.7"></circle><circle cx="17" cy="19.2" r="1.7"></circle></svg><span>{{t.bagIt}}</span><span class="sr">: {{p.name}}</span></button>
+</div>
+</div>
 </article>
 </template>
 <template id="tpl-faq" data-alias="q">
@@ -406,13 +418,13 @@ const T = {
           { icon: 'M5 19C4 10 9 4 20 4c0 11-6 16-13 15M5 21c1-6 4-10 9-12', title: 'Ургамлын ханд', text: 'Ургамлын ханд, витамин C, ксилит агуулсан найрлагууд.' },
           { icon: 'M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1M9 14l2 2 4-4', title: 'Хялбар захиалга', text: 'Бүтээгдэхүүнээ сонгоод, энэ хуудсаар эсвэл утсаар захиалаарай.' }
         ],
-        prodTitle: 'Бүтээгдэхүүн', price: '[ҮНЭ] ₮',
+        prodTitle: 'Бүтээгдэхүүн', prodSub: '4 төрлийн шүдний оо, 1 сойз. Өөрт тохирохоо сонгоорой.', price: '[ҮНЭ] ₮',
         prods: [
-          { tag: 'Амны хөндийг бүрэн цэвэрлэнэ', name: 'Премиум арчилгааны шүдний оо', official: "DENTISTE' Premium Toothpaste", desc: 'Дээд зэрэглэлийн арчилгаа нэг дор! Пробиотик болон цайрын инновацлаг найрлагатай энэ шүдний оо амны хөндийг бүрэн цэвэрлэж, ашигтай бактерийг хадгална.', feats: ['Пробиотик + цайр', 'Фтор, CPC агуулсан', 'Чулуу, өнгөр тогтохоос сэргийлнэ'] },
-          { tag: 'Кофе, цайны толбыг арилгана', name: 'Цайруулах шүдний оо', official: "DENTISTE' Premium & Natural White", desc: 'Шүдийг цайруулж, шүдний паалангийн эрдсийг нөхөн сэргээхэд туслах нано гидроксиапатит (HAP) агуулсан шүдний оо.', feats: ['Нано гидроксиапатит (HAP)', '2 долоо хоногт цайрсан үр дүн', 'Кофе, цайны толбыг арилгана'] },
-          { tag: 'Унтахын өмнө, фторгүй', name: 'Шөнийн шүдний оо', official: "DENTISTE' Nighttime Toothpaste", desc: '14 төрлийн байгалийн ханд, витамин C, ксилитол агуулсан. Унтахын өмнө хэрэглэвэл өглөөний эвгүй үнэрийг 93% бууруулдаг нь батлагдсан.', feats: ['14 төрлийн байгалийн ханд', 'Витамин C + ксилитол', 'Фторгүй найрлага'] },
-          { tag: '6-аас дээш нас, жимсний амттай', name: 'Хүүхдийн шүдний оо', official: "DENTISTE' Kids Mixed Fruit", desc: 'Өдөр тутмын хамгаалалт. 1500 ppm фтор агуулсан, шүдний паалангаа хамгаалж, бактерийн өсөлтийг сааруулна. Холимог жимсний амттай.', feats: ['1500 ppm фтор', '6-аас дээш насны хүүхдэд', 'SLS-гүй найрлага'] },
-          { tag: 'Цэнхэр, ногоон, ягаан өнгөтэй', name: 'Зөөлөн үстэй сойз', official: "DENTISTE' Premium Toothbrush", desc: 'Бактер үржихгүй зөөлөн үстэй сойз. Өдөр бүр шүдээ эвтэйхэн угаагаарай.', feats: ['Зөөлөн, нарийн үс', 'Өнгөр, бактерийг цэвэрлэнэ', 'Цэнхэр, ногоон, ягаан өнгө'] }
+          { tag: 'Шүдний оо', name: 'Премиум арчилгааны шүдний оо', official: "DENTISTE' Premium Toothpaste", desc: 'Дээд зэрэглэлийн арчилгаа нэг дор! Пробиотик болон цайрын инновацлаг найрлагатай энэ шүдний оо амны хөндийг бүрэн цэвэрлэж, ашигтай бактерийг хадгална.', feats: ['Пробиотик + цайр', 'Фтор, CPC агуулсан', 'Чулуу, өнгөр тогтохоос сэргийлнэ'] },
+          { tag: 'Цайруулах', name: 'Цайруулах шүдний оо', official: "DENTISTE' Premium & Natural White", desc: 'Шүдийг цайруулж, шүдний паалангийн эрдсийг нөхөн сэргээхэд туслах нано гидроксиапатит (HAP) агуулсан шүдний оо.', feats: ['Нано гидроксиапатит (HAP)', '2 долоо хоногт цайрсан үр дүн', 'Кофе, цайны толбыг арилгана'] },
+          { tag: 'Шөнө', name: 'Шөнийн шүдний оо', official: "DENTISTE' Nighttime Toothpaste", desc: '14 төрлийн байгалийн ханд, витамин C, ксилитол агуулсан. Унтахын өмнө хэрэглэвэл өглөөний эвгүй үнэрийг 93% бууруулдаг нь батлагдсан.', feats: ['14 төрлийн байгалийн ханд', 'Витамин C + ксилитол', 'Фторгүй найрлага'] },
+          { tag: 'Хүүхдэд', name: 'Хүүхдийн шүдний оо', official: "DENTISTE' Kids Mixed Fruit", desc: 'Өдөр тутмын хамгаалалт. 1500 ppm фтор агуулсан, шүдний паалангаа хамгаалж, бактерийн өсөлтийг сааруулна. Холимог жимсний амттай.', feats: ['1500 ppm фтор', '6-аас дээш насны хүүхдэд', 'SLS-гүй найрлага'] },
+          { tag: 'Сойз', name: 'Зөөлөн үстэй сойз', official: "DENTISTE' Premium Toothbrush", desc: 'Бактер үржихгүй зөөлөн үстэй сойз. Өдөр бүр шүдээ эвтэйхэн угаагаарай.', feats: ['Зөөлөн, нарийн үс', 'Өнгөр, бактерийг цэвэрлэнэ', 'Цэнхэр, ногоон, ягаан өнгө'] }
         ],
         faqTitle: 'Түгээмэл асуулт',
         faq: [
@@ -448,13 +460,13 @@ const T = {
           { icon: 'M5 19C4 10 9 4 20 4c0 11-6 16-13 15M5 21c1-6 4-10 9-12', title: 'Natural extracts', text: 'Formulas with natural extracts, vitamin C and xylitol.' },
           { icon: 'M6 8h12l1 12H5zM9 8V7a3 3 0 0 1 6 0v1M9 14l2 2 4-4', title: 'Easy ordering', text: 'Choose your products, then order on this page or by phone.' }
         ],
-        prodTitle: 'Products', price: '[PRICE] ₮',
+        prodTitle: 'Products', prodSub: '4 toothpastes and 1 toothbrush. Pick the one that suits you.', price: '[PRICE] ₮',
         prods: [
-          { tag: 'Cleans the whole mouth', name: 'Premium Care toothpaste', official: "DENTISTE' Premium Toothpaste", desc: 'Premium care in one tube. With an innovative probiotic and zinc formula, it cleans the whole mouth thoroughly while keeping the good bacteria.', feats: ['Probiotics + zinc', 'Contains fluoride and CPC', 'Helps prevent tartar and plaque'] },
-          { tag: 'Removes coffee and tea stains', name: 'Whitening toothpaste', official: "DENTISTE' Premium & Natural White", desc: 'A toothpaste with nano-hydroxyapatite (HAP) that whitens teeth and helps restore minerals to tooth enamel.', feats: ['Nano-hydroxyapatite (HAP)', 'Whiter-looking teeth in 2 weeks', 'Removes coffee and tea stains'] },
-          { tag: 'Before bed, fluoride-free', name: 'Nighttime toothpaste', official: "DENTISTE' Nighttime Toothpaste", desc: 'With 14 natural extracts, vitamin C and xylitol. Used before bed, it is proven to cut morning breath by 93%.', feats: ['14 natural extracts', 'Vitamin C + xylitol', 'Fluoride-free formula'] },
-          { tag: 'Age 6 and up, fruit flavour', name: 'Kids toothpaste', official: "DENTISTE' Kids Mixed Fruit", desc: 'Everyday protection. With 1500 ppm fluoride, it protects enamel and slows bacterial growth. Mixed fruit flavour.', feats: ['1500 ppm fluoride', 'For children 6 and up', 'SLS-free formula'] },
-          { tag: 'Blue, green or pink', name: 'Soft toothbrush', official: "DENTISTE' Premium Toothbrush", desc: 'A soft-bristle brush that keeps bacteria from growing. Brush comfortably every day.', feats: ['Soft, fine bristles', 'Removes plaque and bacteria', 'Blue, green and pink'] }
+          { tag: 'Toothpaste', name: 'Premium Care toothpaste', official: "DENTISTE' Premium Toothpaste", desc: 'Premium care in one tube. With an innovative probiotic and zinc formula, it cleans the whole mouth thoroughly while keeping the good bacteria.', feats: ['Probiotics + zinc', 'Contains fluoride and CPC', 'Helps prevent tartar and plaque'] },
+          { tag: 'Whitening', name: 'Whitening toothpaste', official: "DENTISTE' Premium & Natural White", desc: 'A toothpaste with nano-hydroxyapatite (HAP) that whitens teeth and helps restore minerals to tooth enamel.', feats: ['Nano-hydroxyapatite (HAP)', 'Whiter-looking teeth in 2 weeks', 'Removes coffee and tea stains'] },
+          { tag: 'Night', name: 'Nighttime toothpaste', official: "DENTISTE' Nighttime Toothpaste", desc: 'With 14 natural extracts, vitamin C and xylitol. Used before bed, it is proven to cut morning breath by 93%.', feats: ['14 natural extracts', 'Vitamin C + xylitol', 'Fluoride-free formula'] },
+          { tag: 'Kids', name: 'Kids toothpaste', official: "DENTISTE' Kids Mixed Fruit", desc: 'Everyday protection. With 1500 ppm fluoride, it protects enamel and slows bacterial growth. Mixed fruit flavour.', feats: ['1500 ppm fluoride', 'For children 6 and up', 'SLS-free formula'] },
+          { tag: 'Toothbrush', name: 'Soft toothbrush', official: "DENTISTE' Premium Toothbrush", desc: 'A soft-bristle brush that keeps bacteria from growing. Brush comfortably every day.', feats: ['Soft, fine bristles', 'Removes plaque and bacteria', 'Blue, green and pink'] }
         ],
         faqTitle: 'Common questions',
         faq: [
