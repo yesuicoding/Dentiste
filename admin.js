@@ -44,13 +44,13 @@ async function start() {
 
   async function enter(user) {
     if (stop) { stop(); stop = null; }
-    orders = []; $('list').textContent = ''; $('logout').hidden = !user;
+    orders = []; $('list').textContent = ''; $('logout').hidden = !user; $('people').textContent = ''; $('tabs').hidden = true;
     if (!user) return only('login');
     let admin = false;
     try { admin = (await F.getDoc(F.doc(db, 'admins', user.uid))).exists(); } catch (e) {}
     if (auth.currentUser !== user) return;
     if (!admin) { $('uid').textContent = user.uid; return only('denied'); }
-    only('main'); listen();
+    only('main'); $('tabs').hidden = false; tab('orders'); listen();
   }
 
   // Live list for the chosen dates. Firestore pushes every new order and change here.
@@ -67,6 +67,42 @@ async function start() {
       first = false; draw();
       if (added) alertNew(added);
     }, () => fail('Захиалгыг ачаалж чадсангүй. Хуудсыг дахин нээнэ үү.'));
+  }
+  // Two views: the orders, and everyone who registered with what they ordered
+  function tab(name) {
+    $('orders-tab').hidden = name !== 'orders'; $('people-tab').hidden = name !== 'people';
+    $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === name));
+    if (name === 'people') loadPeople();
+  }
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) tab(b.dataset.tab); };
+  async function loadPeople() {
+    const me = auth.currentUser;
+    $('people-err').hidden = true; $('people-sum').textContent = 'Ачаалж байна…';
+    let users = [], all;
+    try { all = (await F.getDocs(F.collection(db, 'orders'))).docs.map(d => ({ id: d.id, ...d.data(), date: d.data().createdAt.toDate() })); }
+    catch (e) { all = null; }
+    try { users = (await F.getDocs(F.collection(db, 'users'))).docs.map(d => ({ uid: d.id, ...d.data() })); }
+    catch (e) {
+      $('people-err').textContent = e.code === 'permission-denied' ? 'Firebase-ийн дүрмийг (Rules) шинэчлээгүй тул зөвхөн захиалга өгсөн хүмүүс харагдаж байна.' : 'Жагсаалтыг бүрэн ачаалж чадсангүй. Дахин нээнэ үү.';
+      $('people-err').hidden = false;
+    }
+    if (auth.currentUser !== me) return;
+    if (!all) { $('people-sum').textContent = ''; $('people-err').textContent = 'Жагсаалтыг ачаалж чадсангүй. Дахин нээнэ үү.'; $('people-err').hidden = false; return; }
+    all.sort((a, b) => b.date - a.date);
+    const map = new Map(users.map(u => [u.uid, { ...u, orders: [] }]));
+    for (const o of all) {
+      if (!map.has(o.uid)) map.set(o.uid, { uid: o.uid, orders: [] });
+      const p = map.get(o.uid); p.orders.push(o);
+      for (const k of ['name', 'phone', 'address', 'email']) p[k] ||= o[k];
+    }
+    const last = p => Math.max(p.since || 0, p.orders[0] ? +p.orders[0].date : 0);
+    const people = [...map.values()].sort((a, b) => last(b) - last(a));
+    $('people-sum').innerHTML = `<strong>${people.length}</strong> хүн, үүнээс <strong>${people.filter(p => p.orders.length).length}</strong> нь захиалга өгсөн`;
+    $('people').innerHTML = people.length ? people.map(p => `<article class="order person">
+<div><small>Бүртгүүлсэн</small><p>${p.since ? day(new Date(p.since)) : '-'}</p></div>
+<div class="who"><strong>${esc(p.name || 'Нэр бичээгүй')}</strong>${p.phone ? `<p><a href="tel:${esc(p.phone.replace(/[^\d+]/g, ''))}">${esc(p.phone)}</a></p>` : ''}${p.address ? `<p>${esc(p.address)}</p>` : ''}<small>${esc(p.email || '')}</small></div>
+<div class="what">${p.orders.map(o => `<div><small>${shortNo(o.id)}, ${day(o.date)}, ${STATUS[o.status] || esc(o.status)}</small>${o.items.map(i => `<p>${esc(i.name)}: <strong>${i.qty} ш</strong></p>`).join('')}</div>`).join('') || '<small>Захиалга өгөөгүй</small>'}</div>
+<div><small>${p.orders.length} захиалга</small><p class="total">${money(p.orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + o.total, 0))}</p></div></article>`).join('') : '<p>Бүртгүүлсэн хүн алга.</p>';
   }
   $('from').onchange = $('to').onchange = listen;
   $('filter').onchange = draw;

@@ -25,17 +25,19 @@ code{display:block;padding:12px;background:#E6F2EA;border-radius:10px;overflow-w
 .err{color:#A32020;font-weight:500;margin:0}
 .bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;padding-bottom:0}
 .bar .go{margin-left:auto}
+nav{display:flex;gap:8px}nav [aria-pressed=true]{background:#0D6B3E;border-color:#0D6B3E;color:#fff}
+.person{grid-template-columns:120px 1.2fr 2fr 130px}.person .what>div+div{margin-top:10px;padding-top:10px;border-top:1px solid #DDE9E1}
 .sum{font-size:16px;margin:0}
 .order{display:grid;grid-template-columns:120px 1.3fr 1.6fr 130px 170px;gap:16px;padding:16px;background:#fff;border:1px solid #DDE9E1;border-radius:12px;margin-bottom:10px}
 .order.new{border-color:#0D6B3E}
 .order p{margin:0;overflow-wrap:anywhere}.order small{color:#3C5246;font-size:13px}
 .order a{color:#0A5A34;font-weight:600}.order .total{font-size:17px;font-weight:700}
 .order select{width:100%}.new select{background:#E6F2EA;font-weight:600}
-@media (max-width:900px){.order{grid-template-columns:1fr 1fr}.order>.who,.order>.what{grid-column:1/-1}.bar .go{margin-left:0}.wrap{padding:16px}}
+@media (max-width:900px){.order{grid-template-columns:1fr 1fr}.order>.who,.order>.what{grid-column:1/-1}.bar .go{margin-left:0}.wrap{padding:16px}header nav{order:3;width:100%}header nav button{flex:1}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="images/logo-teal.png" alt="DENTISTE'"><h1>Захиалгууд</h1><button id="logout" hidden>Гарах</button></div></header>
+<header><div class="wrap"><img src="images/logo-teal.png" alt="DENTISTE'"><h1>Админ</h1><nav id="tabs" hidden><button data-tab="orders" aria-pressed="true">Захиалга</button><button data-tab="people" aria-pressed="false">Бүртгүүлсэн хүмүүс</button></nav><button id="logout" hidden>Гарах</button></div></header>
 
 <div class="panel" id="off" hidden><h2>Тохиргоо дутуу байна</h2><p>firebase-config.js файлд Firebase тохиргоог оруулсны дараа энэ хуудас ажиллана.</p></div>
 
@@ -51,6 +53,7 @@ code{display:block;padding:12px;background:#E6F2EA;border-radius:10px;overflow-w
 <div class="panel" id="denied" hidden><h2>Админ эрх алга</h2><p>Энэ бүртгэлд админ эрх өгөхийн тулд доорх дугаарыг Firebase дээрх <strong>admins</strong> хэсэгт нэмнэ.</p><code id="uid"></code><button id="recheck">Дахин шалгах</button></div>
 
 <main id="main" hidden>
+<div id="orders-tab">
 <div class="wrap bar">
 <label>Эхлэх өдөр<input type="date" id="from"></label>
 <label>Дуусах өдөр<input type="date" id="to"></label>
@@ -59,10 +62,15 @@ code{display:block;padding:12px;background:#E6F2EA;border-radius:10px;overflow-w
 </div>
 <div class="wrap"><p class="sum" id="sum" role="status"></p><p class="err" id="err" role="alert" hidden></p></div>
 <div class="wrap" id="list" style="padding-top:0"></div>
+</div>
+<div id="people-tab" hidden>
+<div class="wrap" style="padding-bottom:0"><p class="sum" id="people-sum" role="status"></p><p class="err" id="people-err" role="alert" hidden></p></div>
+<div class="wrap" id="people"></div>
+</div>
 </main>
 
-<script src="products.js"></script>
+<script src="products.js?v=15"></script>
 <script src="vendor/write-excel-file.min.js"></script>
-<script type="module" src="admin.js"></script>
+<script type="module" src="admin.js?v=2"></script>
 </body>
 </html>

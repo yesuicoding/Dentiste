@@ -133,9 +133,17 @@ ${reg ? '' : `<button type="button" class="link-btn" data-act="forgot">${t.forgo
     if (left) shop.setStep(false);
     if (u) fillForm();
   });
+  // Lets the shop see who registered. Kept apart from saveProfile so that one failing never stops the other
+  function saveAccount(p) {
+    if (!user.email || p?.email) return;
+    const data = { email: user.email, since: Date.parse(user.metadata.creationTime) || Date.now() };
+    if (!p?.name && user.displayName) data.name = user.displayName.slice(0, 100);
+    saveProfile(data);
+  }
   async function fillForm() {
     try {
       const p = (await F.getDoc(F.doc(db, 'users', user.uid))).data();
+      saveAccount(p);
       if (p) for (const k of ['name', 'phone', 'address']) { const el = $({ name: 'f-name', phone: 'f-phone', address: 'f-addr' }[k]); if (!el.value && p[k]) el.value = p[k]; }
     } catch (e) {}
   }

@@ -15,8 +15,12 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
+      // The admin page lists who registered
+      allow read: if isAdmin();
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'phone', 'address'])
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'address', 'email', 'since'])
+        && request.resource.data.get('email', request.auth.token.email) == request.auth.token.email
+        && request.resource.data.get('since', 0) is int
         && text(request.resource.data.get('name', ''), 100)
         && text(request.resource.data.get('phone', ''), 20)
         && text(request.resource.data.get('address', ''), 300);
