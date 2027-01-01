@@ -203,6 +203,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .about-it p{margin:0;color:#46544F}.about-it p+p{margin-top:12px}.about-it strong{color:#16211E;font-weight:600}
 .about-it ul{margin:0;padding-left:20px;color:#46544F}.about-it li{padding:3px 0}
 .about-it .note{margin-top:12px;font-size:14px}
+.about-it .badges{display:block;width:100%;max-width:300px;height:auto;margin:28px 0 0}
 #basket,#product,#profile{border-radius:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0}
 .top{padding:14px max(clamp(20px,4vw,48px),calc((100% - 1440px)/2 + 48px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .back{display:inline-flex;align-items:center;gap:10px;justify-self:start;min-height:44px;padding:0;border:0;background:none;color:#16211E;font-size:17px;cursor:pointer}
@@ -666,7 +667,7 @@ function renderProduct(){
 <div class="gallery${all.length>1?' many':''}"><div class="slides" tabindex="0" role="group" aria-label="${t.pics}">${all.map(s=>`<img src="${s}" alt="${esc(p.name)}">`).join('')}</div>
 ${all.length>1?`<button type="button" class="arrow prev" data-turn="-1" aria-label="${t.prev}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="arrow next" data-turn="1" aria-label="${t.nextPic}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button><div class="thumbs">${all.map((s,i)=>`<button type="button" data-pic="${i}" aria-label="${t.pics} ${i+1}"${i?'':' aria-current="true"'}><img src="${s}" alt=""></button>`).join('')}</div>`:''}</div>
 <div id="buy"></div>
-<div class="about-it"><h3>${t.hFeat}</h3>${p.more.text.split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}<h3>${t.hPlus}</h3>${list(p.more.plus).replace(/<li>([^:<]+):/g,'<li><strong>$1:</strong>')}<h3>${t.hUse}</h3>${list(p.more.use)}${p.more.note?`<p class="note">${esc(p.more.note)}</p>`:''}</div>
+<div class="about-it"><h3>${t.hFeat}</h3>${p.more.text.split("\n").map(x=>`<p>${esc(x)}</p>`).join("")}<h3>${t.hPlus}</h3>${list(p.more.plus).replace(/<li>([^:<]+):/g,'<li><strong>$1:</strong>')}<h3>${t.hUse}</h3>${list(p.more.use)}${p.more.note?`<p class="note">${esc(p.more.note)}</p>`:''}${[0,2,3].includes(open)?`<img class="badges" src="images/badges.png" width="1080" height="340" alt="Farm grown peppermint. No animal testing. No artificial sweetener.">`:''}</div>
 </div>
 <section class="like"><h2>${t.like}</h2><div>${t.prods.map((x,i)=>i===open?'':`<a href="#product-${i+1}"><div class="pair"><img src="${IMGS[i]}" alt=""><img class="second" src="${second(i)}" alt=""></div><span>${esc(x.name)}</span><strong>${money(price(i))}</strong></a>`).join('')}</div></section>`;
   box.querySelector('.slides').onscroll=()=>{ const n=pic(); box.querySelectorAll('[data-pic]').forEach((b,i)=>b.setAttribute('aria-current',i===n)); };
