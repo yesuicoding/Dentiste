@@ -52,7 +52,7 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:upper
 
 /* top of the page */
 #bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #DCE8E3}
-.bar{max-width:1440px;margin:0 auto;padding:14px clamp(20px,4vw,48px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px}
+.bar{max-width:1440px;margin:0 auto;padding:14px clamp(20px,4vw,48px);box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px clamp(24px,3vw,48px)}
 .logo img{display:block;height:46px;width:auto}
 .menu{display:flex;align-items:center;gap:22px}
 .menu>a{color:#16211E;text-decoration:none;white-space:nowrap}
@@ -321,13 +321,13 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 
 <header id="bar">
 <nav class="bar">
+<a href="#top" class="logo"><img src="images/logo-teal.png" alt="DENTISTE' Plus White"></a>
 <div class="menu" id="menu">
 <a href="#products"><span data-t="navProducts"></span></a>
 <a href="#about"><span data-t="navAbout"></span></a>
 <a href="#faq"><span data-t="navFaq"></span></a>
 <a href="#contact"><span data-t="navContact"></span></a>
 </div>
-<a href="#top" class="logo"><img src="images/logo-teal.png" alt="DENTISTE' Plus White"></a>
 <div class="tools">
 <div class="lang" role="group" aria-label="Language">
 <button type="button" id="btn-mn" aria-pressed="true">МН</button>
