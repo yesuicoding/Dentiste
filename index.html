@@ -121,10 +121,10 @@ h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.25;text-transform:upper
 
 footer{background:#007864;color:#fff}
 footer .wrap{padding-top:64px;padding-bottom:28px}
-.cols-foot{display:grid;grid-template-columns:1.3fr 1fr 1.3fr auto;gap:40px}
+.cols-foot{display:grid;grid-template-columns:1fr 1fr 1.5fr auto;gap:40px}
 footer h3{margin:0 0 12px;font-size:17px;color:#fff;text-transform:uppercase}
 footer a,footer a:hover{color:#fff}
-.cols-foot>div>a,.cols-foot [data-loop] a{display:block;padding:6px 0;text-decoration:none}
+.cols-foot>div>a{display:block;padding:6px 0;text-decoration:none}
 footer a:hover{text-decoration:underline}
 footer a:focus-visible{outline-color:#fff}
 .cols-foot p{margin:0;padding:6px 0;max-width:32ch}
@@ -310,7 +310,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <footer>
 <div class="wrap">
 <div class="cols-foot">
-<div><h3><span data-t="navProducts"></span></h3><div data-loop="links"></div></div>
+<div><h3><span data-t="navProducts"></span></h3><a href="#products"><span data-t="paste"></span></a><a href="#product-5"><span data-t="brush"></span></a></div>
 <div><h3><span data-t="footInfo"></span></h3><a href="#about"><span data-t="navAbout"></span></a><a href="#tips"><span data-t="navTips"></span></a><a href="#faq"><span data-t="navFaq"></span></a></div>
 <div><h3><span data-t="navContact"></span></h3><a href="tel:80180282">8018 0282</a><p><span data-t="addr"></span></p><p><span data-t="hours"></span></p></div>
 <div><img src="images/logo-white.png" alt="DENTISTE' Plus White"><span class="social"><a href="https://www.facebook.com/people/Dentiste-Mongolia/61589551481989/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="26" height="26" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path></svg></a>
@@ -370,7 +370,6 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <template id="tpl-benefits" data-alias="b">
 <div><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg><h3>{{b.title}}</h3><p>{{b.text}}</p></div>
 </template>
-<template id="tpl-links" data-alias="l"><a href="#product-{{l.no}}">{{l.name}}</a></template>
 <template id="tpl-products" data-alias="p">
 <article class="card">
 <img src="{{p.img}}" alt="" loading="lazy" width="900" height="900">
@@ -392,7 +391,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 const T = {
       mn: {
         w1: 'Дэлхийд танигдсан Тайландын алдарт DENTISTE’ брэндийн ертөнцөд тавтай морил!',
-        navAbout: 'Бидний тухай', footInfo: 'Мэдээлэл',
+        navAbout: 'Бидний тухай', footInfo: 'Мэдээлэл', paste: 'Шүдний оо', brush: 'Шүдний сойз',
         about: 'Манай компани нь Тайланд Улсын <strong>Siam Health Group</strong>-ийн <strong>DENTISTE’</strong> брэндийн шүдний оо, сойзыг Монгол Улсад албан ёсны эрхтэйгээр импортлон, түгээн борлуулж байна. 20 гаруй жилийн түүхтэй, байгалийн гаралтай ургамлын ханд агуулсан уг амны хөндийн арчилгааны бүтээгдэхүүнийг <strong>DENTISTE’ MONGOLIA</strong> баг бүх насны хэрэглэгчдэд хүргэж байна.',
         stats: [ { big: '№1', label: 'Тайландын премиум шүдний оо' }, { big: '27', label: 'оронд худалдаалагддаг' }, { big: '20+', label: 'жилийн түүхтэй' } ],
         navProducts: 'Бүтээгдэхүүн', navWhy: 'Давуу тал', navTips: 'Зөвлөгөө', navFaq: 'Асуулт хариулт', menu: 'Цэс', navContact: 'Холбоо барих', order: 'Захиалах',
@@ -442,7 +441,7 @@ const T = {
       },
       en: {
         w1: 'Welcome to the world of DENTISTE’, the famous Thai brand known around the world!',
-        navAbout: 'About us', footInfo: 'Information',
+        navAbout: 'About us', footInfo: 'Information', paste: 'Toothpaste', brush: 'Toothbrush',
         about: 'Our company is authorised to import and distribute <strong>DENTISTE’</strong> toothpaste and toothbrushes, made by <strong>Siam Health Group</strong> of Thailand, in Mongolia. With more than 20 years of history and natural herbal extracts, these oral care products are brought to customers of all ages by the <strong>DENTISTE’ MONGOLIA</strong> team.',
         stats: [ { big: 'No.1', label: 'premium toothpaste in Thailand' }, { big: '27', label: 'countries where it is sold' }, { big: '20+', label: 'years of history' } ],
         navProducts: 'Products', navWhy: 'Why us', navTips: 'Tips', navFaq: 'Questions', menu: 'Menu', navContact: 'Contact', order: 'Order',
@@ -506,7 +505,6 @@ function render(next){
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t[el.dataset.t]??''});
   document.querySelectorAll('[data-html]').forEach(el=>{el.innerHTML=t[el.dataset.html]});
   const data={benefits:t.benefits,products:t.prods.map((p,i)=>({...p,img:IMGS[i],no:i+1,price:money(PRODUCTS[i].price)})),tips:t.tips,stats:t.stats,faq:t.faq};
-  data.links=data.products;
   document.querySelectorAll('[data-loop]').forEach(box=>{
     const tp=document.getElementById('tpl-'+box.dataset.loop);
     box.innerHTML=data[box.dataset.loop].map(it=>fill(tp.innerHTML,tp.dataset.alias,it,t)).join('');
