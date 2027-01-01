@@ -158,7 +158,7 @@ dialog::backdrop{background:rgba(0,40,33,.6)}
 dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:#fff;color:#16211E;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #product .top,#basket .top{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #DCE8E3}
 .to-cart{justify-self:end;color:#16211E;text-decoration:none}.to-cart:hover{color:#007864}
-.page{max-width:1160px;margin:0 auto;padding:40px clamp(20px,4vw,48px) 80px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px 48px;align-items:start}
+.page{max-width:1160px;margin:0 auto;padding:40px clamp(20px,4vw,48px) 48px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:32px 48px;align-items:start}
 .gallery{min-width:0;position:relative}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid #DCE8E3;border-radius:16px}
 .slides::-webkit-scrollbar{display:none}
@@ -174,6 +174,13 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 #buy h2{margin:0;font-size:26px;font-weight:600;line-height:1.25}
 #buy p{margin:0}
 #product-sum{font-size:28px;font-weight:600;color:#007864}
+.like{max-width:1160px;margin:0 auto;padding:48px clamp(20px,4vw,48px) 72px}
+#product .like h2{margin:0 0 24px;font-size:clamp(22px,2.6vw,32px);text-transform:uppercase}
+.like>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.like a{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:#16211E}
+.like a:hover span{color:#007864;text-decoration:underline;text-underline-offset:4px}
+.like img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;margin-bottom:6px}
+.like strong{color:#007864;font-weight:600}
 .about-it{min-width:0;max-width:68ch}
 .about-it h3{margin:28px 0 8px;font-size:20px;font-weight:600;color:#16211E}.about-it h3:first-child{margin-top:0}
 .about-it p{margin:0;color:#46544F}
@@ -257,6 +264,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 .google{padding:12px}
 .line{grid-template-columns:96px 1fr auto;gap:8px 14px;padding:20px 0}
 .page{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}.slides img{aspect-ratio:4/3}.turn{display:none}
+.like{padding-top:32px}.like>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.like a{font-size:16px}
 #buy{grid-column:1;grid-row:auto;position:static;padding:18px}#buy h2{font-size:23px}
 }
 @media (max-width:380px){
@@ -417,7 +425,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 <details id="{{q.id}}"><summary>{{q.q}}</summary><p>{{q.a}}</p></details>
 </template>
 
-<script src="products.js"></script>
+<script src="products.js?v=13"></script>
 <script>
 const T = {
       mn: {
@@ -456,7 +464,7 @@ const T = {
         fName: 'Нэр', fPhone: 'Утасны дугаар', fAddr: 'Хүргэлтийн хаяг', fMsg: 'Нэмэлт тайлбар (сойзны өнгө гэх мэт)', fSend: 'Захиалга бэлдэх',
         cart: 'Сагс', cartEmpty: 'Сагс хоосон байна.', cartBrowse: 'Бүтээгдэхүүн сонгох', total: 'Нийт төлөх дүн', payTitle: 'Төлбөрийн мэдээлэл', sumGoods: 'Үнийн дүн', ship: 'Хүргэлт', free: 'Үнэгүй', next: 'Үргэлжлүүлэх', deliverTitle: 'Хүргэлтийн мэдээлэл', backCart: 'Сагс руу буцах', also: 'Хамт авах бараа', bagIt: 'Сагслах', bagged: 'Сагслагдлаа', clearCart: 'Сагс цэвэрлэх', goods: 'бүтээгдэхүүн',
         qty: 'Тоо ширхэг', less: 'Хасах', more: 'Нэмэх', remove: 'Устгах', close: 'Хаах', pcs: 'ш',
-        hFeat: 'Онцлог', hPlus: 'Найрлага ба давуу тал', hUse: 'Хэрэглэх заавар', pics: 'Зураг', prev: 'Өмнөх зураг', nextPic: 'Дараагийн зураг', add: 'Сагсанд нэмэх', added: 'Сагсанд нэмэгдлээ', goCart: 'Сагс руу очих', keep: 'Үргэлжлүүлэн үзэх',
+        like: 'Төстэй бараанууд', hFeat: 'Онцлог', hPlus: 'Найрлага ба давуу тал', hUse: 'Хэрэглэх заавар', pics: 'Зураг', prev: 'Өмнөх зураг', nextPic: 'Дараагийн зураг', add: 'Сагсанд нэмэх', added: 'Сагсанд нэмэгдлээ', goCart: 'Сагс руу очих', keep: 'Үргэлжлүүлэн үзэх',
         errCart: 'Эхлээд бүтээгдэхүүнээ сонгоно уу.', errName: 'Нэрээ бичнэ үү.', errPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.', errAddr: 'Хүргэлтийн хаягаа бичнэ үү.',
         readyTitle: 'Захиалга бэлэн боллоо. Одоо бидэнд илгээнэ үү.', readyText: 'Захиалга хараахан илгээгдээгүй байна. Мессежээр илгээх эсвэл 8018 0282 руу залгаж баталгаажуулна уу.',
         bySms: 'Мессежээр илгээх', copy: 'Захиалгыг хуулах', copied: 'Хуулагдлаа', byCall: '8018 0282 руу залгах', edit: 'Захиалгаа засах', orderHead: "DENTISTE' захиалга",
@@ -498,7 +506,7 @@ const T = {
         fName: 'Name', fPhone: 'Phone number', fAddr: 'Delivery address', fMsg: 'Notes (brush colour, for example)', fSend: 'Prepare order',
         cart: 'Cart', cartEmpty: 'Your cart is empty.', cartBrowse: 'Choose products', total: 'Total', payTitle: 'Payment', sumGoods: 'Products', ship: 'Delivery', free: 'Free', next: 'Continue', deliverTitle: 'Delivery details', backCart: 'Back to cart', also: 'Goes well with', bagIt: 'Add to cart', bagged: 'Added', clearCart: 'Empty cart', goods: 'products',
         qty: 'Quantity', less: 'Decrease', more: 'Increase', remove: 'Remove', close: 'Close', pcs: 'pcs',
-        hFeat: 'About', hPlus: 'Ingredients and benefits', hUse: 'How to use', pics: 'Picture', prev: 'Previous picture', nextPic: 'Next picture', add: 'Add to cart', added: 'Added to cart', goCart: 'Go to cart', keep: 'Keep browsing',
+        like: 'Similar products', hFeat: 'About', hPlus: 'Ingredients and benefits', hUse: 'How to use', pics: 'Picture', prev: 'Previous picture', nextPic: 'Next picture', add: 'Add to cart', added: 'Added to cart', goCart: 'Go to cart', keep: 'Keep browsing',
         errCart: 'Choose a product first.', errName: 'Enter your name.', errPhone: 'Enter your 8-digit phone number.', errAddr: 'Enter your delivery address.',
         readyTitle: 'Your order is ready. Now send it to us.', readyText: 'It has not been sent yet. Text it to us, or call 8018 0282 to confirm.',
         bySms: 'Send by text message', copy: 'Copy order', copied: 'Copied', byCall: 'Call 8018 0282', edit: 'Edit order', orderHead: "DENTISTE' order",
@@ -604,7 +612,8 @@ function renderProduct(){
 ${all.length>1?`<div class="thumbs">${all.map((s,i)=>`<button type="button" data-pic="${i}" aria-label="${t.pics} ${i+1}"${i?'':' aria-current="true"'}><img src="${s}" alt=""></button>`).join('')}<div class="turn"><button type="button" class="arrow prev" data-turn="-1" aria-label="${t.prev}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" class="arrow next" data-turn="1" aria-label="${t.nextPic}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>`:''}</div>
 <div id="buy"></div>
 <div class="about-it"><h3>${t.hFeat}</h3><p>${esc(p.more.text)}</p><h3>${t.hPlus}</h3>${list(p.more.plus)}<h3>${t.hUse}</h3>${list(p.more.use)}${p.more.note?`<p class="note">${esc(p.more.note)}</p>`:''}</div>
-</div>`;
+</div>
+<section class="like"><h2>${t.like}</h2><div>${t.prods.map((x,i)=>i===open?'':`<a href="#product-${i+1}"><img src="${IMGS[i]}" alt=""><span>${esc(x.name)}</span><strong>${money(price(i))}</strong></a>`).join('')}</div></section>`;
   box.querySelector('.slides').onscroll=()=>{ const n=pic(); box.querySelectorAll('[data-pic]').forEach((b,i)=>b.setAttribute('aria-current',i===n)); };
   drawBuy();
 }
@@ -707,7 +716,7 @@ loadCart();
 render('mn');
 syncWindows();
 </script>
-<script type="module" src="shop.js"></script>
+<script type="module" src="shop.js?v=13"></script>
 
 </body>
 </html>
