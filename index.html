@@ -157,6 +157,17 @@ footer .social a{display:inline-flex;color:#fff}
 /* windows */
 dialog{border:0;padding:0;border-radius:12px;max-height:calc(100dvh - 32px);color:#16211E;background:#fff}
 dialog::backdrop{background:rgba(0,40,33,.6)}
+#added{box-sizing:border-box;width:min(600px,calc(100vw - 32px));padding:0}
+#added h2{margin:0;padding:28px 72px 0 28px;font-size:24px;font-weight:600;color:#16211E;text-transform:none}
+#added .close{top:20px;right:20px}
+#added .it{display:flex;align-items:center;gap:24px;padding:20px 28px 28px}
+#added .it img{flex:none;width:128px;height:128px;box-sizing:border-box;border:1px solid #DCE8E3;border-radius:8px;object-fit:contain}
+#added .it p{margin:0 0 4px;font-size:18px;font-weight:600;line-height:1.35}
+#added .it span{display:block;font-size:15px;color:#46544F}
+#added .it strong{display:block;margin-top:4px;font-size:20px;font-weight:600;color:#007864}
+#added .go{display:flex;justify-content:flex-end;gap:10px;padding:0 28px 28px}
+#added .go>*{padding:12px 20px}
+@media(max-width:560px){#added h2{padding:22px 64px 0 20px;font-size:21px}#added .close{top:12px;right:10px}#added .it{gap:16px;padding:16px 20px 20px}#added .it img{width:96px;height:96px}#added .go{flex-direction:column-reverse;padding:0 20px 20px}}
 dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:#fff;color:#16211E;cursor:pointer;display:flex;align-items:center;justify-content:center}
 #product .top,#basket .top{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #DCE8E3}
 .to-cart{justify-self:end;color:#16211E;text-decoration:none}.to-cart:hover{color:#007864}
@@ -402,6 +413,7 @@ dialog .close{position:absolute;top:12px;right:12px;width:44px;height:44px;borde
 </dialog>
 <dialog id="account" aria-labelledby="account-title"></dialog>
 <dialog id="product" aria-labelledby="product-name"></dialog>
+<dialog id="added" aria-labelledby="added-title"></dialog>
 <template id="tpl-stats" data-alias="st">
 <div><span class="big">{{st.big}}</span><p>{{st.label}}</p></div>
 </template>
@@ -464,7 +476,7 @@ const T = {
         addr: 'УБ хот, СБД, 11-р хороо, Про ван оффис, 1503 тоот', hours: 'Даваа–Баасан 10:00–18:00',
         addrLabel: 'Хаяг', city: 'Улаанбаатар',
         fName: 'Нэр', fPhone: 'Утасны дугаар', fAddr: 'Хүргэлтийн хаяг', fMsg: 'Нэмэлт тайлбар (сойзны өнгө гэх мэт)', fSend: 'Захиалга бэлдэх',
-        cart: 'Сагс', cartEmpty: 'Сагс хоосон байна.', cartBrowse: 'Бүтээгдэхүүн сонгох', total: 'Нийт төлөх дүн', payTitle: 'Төлбөрийн мэдээлэл', sumGoods: 'Үнийн дүн', ship: 'Хүргэлт', free: 'Үнэгүй', next: 'Үргэлжлүүлэх', deliverTitle: 'Хүргэлтийн мэдээлэл', backCart: 'Сагс руу буцах', also: 'Хамт авах бараа', bagIt: 'Сагслах', bagged: 'Сагслагдлаа', clearCart: 'Сагс цэвэрлэх', goods: 'бүтээгдэхүүн',
+        cart: 'Сагс', cartEmpty: 'Сагс хоосон байна.', cartBrowse: 'Бүтээгдэхүүн сонгох', total: 'Нийт төлөх дүн', payTitle: 'Төлбөрийн мэдээлэл', sumGoods: 'Үнийн дүн', ship: 'Хүргэлт', free: 'Үнэгүй', next: 'Үргэлжлүүлэх', deliverTitle: 'Хүргэлтийн мэдээлэл', backCart: 'Сагс руу буцах', also: 'Хамт авах бараа', bagIt: 'Сагслах', other: 'Өөр бараа үзэх', closeIt: 'Хаах', clearCart: 'Сагс цэвэрлэх', goods: 'бүтээгдэхүүн',
         qty: 'Тоо ширхэг', less: 'Хасах', more: 'Нэмэх', remove: 'Устгах', close: 'Хаах', pcs: 'ш',
         like: 'Төстэй бараанууд', hFeat: 'Онцлог', hPlus: 'Найрлага ба давуу тал', hUse: 'Хэрэглэх заавар', pics: 'Зураг', prev: 'Өмнөх зураг', nextPic: 'Дараагийн зураг', add: 'Сагсанд нэмэх', added: 'Сагсанд нэмэгдлээ', goCart: 'Сагс руу очих', keep: 'Үргэлжлүүлэн үзэх',
         errCart: 'Эхлээд бүтээгдэхүүнээ сонгоно уу.', errName: 'Нэрээ бичнэ үү.', errPhone: 'Утасны дугаараа 8 оронтойгоор бичнэ үү.', errAddr: 'Хүргэлтийн хаягаа бичнэ үү.',
@@ -506,7 +518,7 @@ const T = {
         addr: 'Pro One office, room 1503, 11th khoroo, Sukhbaatar district, Ulaanbaatar', hours: 'Monday–Friday 10:00–18:00',
         addrLabel: 'Address', city: 'Ulaanbaatar',
         fName: 'Name', fPhone: 'Phone number', fAddr: 'Delivery address', fMsg: 'Notes (brush colour, for example)', fSend: 'Prepare order',
-        cart: 'Cart', cartEmpty: 'Your cart is empty.', cartBrowse: 'Choose products', total: 'Total', payTitle: 'Payment', sumGoods: 'Products', ship: 'Delivery', free: 'Free', next: 'Continue', deliverTitle: 'Delivery details', backCart: 'Back to cart', also: 'Goes well with', bagIt: 'Add to cart', bagged: 'Added', clearCart: 'Empty cart', goods: 'products',
+        cart: 'Cart', cartEmpty: 'Your cart is empty.', cartBrowse: 'Choose products', total: 'Total', payTitle: 'Payment', sumGoods: 'Products', ship: 'Delivery', free: 'Free', next: 'Continue', deliverTitle: 'Delivery details', backCart: 'Back to cart', also: 'Goes well with', bagIt: 'Add to cart', other: 'See other products', closeIt: 'Close', clearCart: 'Empty cart', goods: 'products',
         qty: 'Quantity', less: 'Decrease', more: 'Increase', remove: 'Remove', close: 'Close', pcs: 'pcs',
         like: 'Similar products', hFeat: 'About', hPlus: 'Ingredients and benefits', hUse: 'How to use', pics: 'Picture', prev: 'Previous picture', nextPic: 'Next picture', add: 'Add to cart', added: 'Added to cart', goCart: 'Go to cart', keep: 'Keep browsing',
         errCart: 'Choose a product first.', errName: 'Enter your name.', errPhone: 'Enter your 8-digit phone number.', errAddr: 'Enter your delivery address.',
@@ -517,7 +529,7 @@ const T = {
     };
 const IMGS=PRODUCTS.map(p=>p.img);
 const second=i=>(PRODUCTS[i].photos||[])[0]||IMGS[i];
-let lang='mn', open=-1, qty=1, justAdded=false, cart={};
+let lang='mn', open=-1, qty=1, cart={};
 const $=id=>document.getElementById(id);
 const basket=$('basket');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -585,12 +597,25 @@ function setStep(details){
 function drawSend(){ const t=T[lang]; $('send-btn').textContent=$('fields').hidden?t.next:window.shop?.submit?t.order:t.fSend; }
 document.querySelector('a[href="#tips"]').onclick=()=>{ $('tips').open=true; };
 $('clear-btn').onclick=()=>{ cart={}; setQty(0,0); };
+// Small window after adding: look at other products or go to the cart
+const added=$('added');
+function showAdded(i,n){
+  const t=T[lang];
+  added.innerHTML=`<h2 id="added-title">${t.added}</h2><button type="button" class="close" data-x aria-label="${t.closeIt}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button>
+<div class="it"><img src="${IMGS[i]}" alt=""><div><p>${esc(t.prods[i].name)}</p><span>${n} ${t.pcs}</span><strong>${money(price(i)*n)}</strong></div></div>
+<div class="go"><a class="line-btn" href="#cart">${t.goCart}</a><button type="button" class="main-btn" data-other>${t.other}</button></div>`;
+  added.showModal(); added.querySelector('[data-other]').focus({focusVisible:false});
+}
+added.onclick=e=>{
+  const other=e.target.closest('[data-other]');
+  if(other||e.target===added||e.target.closest('[data-x],a')) added.close();
+  if(other&&box.open) box.close();
+};
 // "Add to cart" right on the product card
 document.querySelector('.goods').onclick=e=>{
   const b=e.target.closest('[data-quick]'); if(!b) return;
-  const i=Number(b.dataset.quick)-1, label=b.querySelector('span');
-  setQty(i,(cart[i]||0)+1); showForm(); b.classList.add('done'); label.textContent=T[lang].bagged;
-  setTimeout(()=>{ b.classList.remove('done'); label.textContent=T[lang].bagIt; },1600);
+  const i=Number(b.dataset.quick)-1;
+  setQty(i,(cart[i]||0)+1); showForm(); showAdded(i,1);
 };
 $('back-btn').onclick=()=>setStep(false);
 $('cart').onclick=e=>{
@@ -630,9 +655,7 @@ function drawBuy(){
 <p style="font-size:15px;font-weight:600;color:#006654">${esc(p.official)}</p>
 <span id="product-sum">${money(price(open)*qty)}</span>
 <div>${stepper(qty,1)}</div>
-${justAdded
-  ? `<p role="status" style="font-weight:600;color:#006654">${t.added}</p><a class="main-btn" href="#cart">${t.goCart}</a><button type="button" class="main-btn alt-btn" data-close>${t.keep}</button>`
-  : `<button type="button" class="main-btn" data-add>${t.add}</button>`}`;
+<button type="button" class="main-btn" data-add>${t.add}</button>`;
 }
 basket.onclick=e=>{ if(e.target.closest('[data-close]')) basket.close(); };
 basket.addEventListener('close',()=>{ if(location.hash==='#cart') history.replaceState(null,'',location.pathname+location.search); });
@@ -645,7 +668,7 @@ function syncProduct(){
   const m=location.hash.match(/^#product-(\d+)$/), i=m?Number(m[1])-1:-1;
   open=i>=0&&i<IMGS.length?i:-1;
   if(open<0){ if(box.open) box.close(); return; }
-  qty=1; justAdded=false; renderProduct();
+  qty=1; renderProduct();
   if(!box.open) box.showModal();
   box.scrollTop=0;
 }
@@ -656,11 +679,11 @@ box.onclick=e=>{
   if(thumb){ showPic(Number(thumb.dataset.pic)); return; }
   const step=e.target.closest('[data-step]');
   if(step){
-    qty=Math.min(MAX,Math.max(1,qty+Number(step.dataset.step))); justAdded=false; drawBuy();
+    qty=Math.min(MAX,Math.max(1,qty+Number(step.dataset.step))); drawBuy();
     const again=box.querySelector(`[data-step="${step.dataset.step}"]:not(:disabled)`); if(again) again.focus();
   }else if(e.target.closest('[data-add]')){
-    setQty(open,(cart[open]||0)+qty); showForm(); justAdded=true; drawBuy();
-    $('buy').querySelector('a.main-btn').focus();
+    setQty(open,(cart[open]||0)+qty); showForm(); drawBuy();
+    $('buy').querySelector('[data-add]').focus({focusVisible:false}); showAdded(open,qty);
   }
 };
 // Closing with the back button or Esc also clears the address
